@@ -143,6 +143,11 @@
     .stage .monkey{width:160px;margin-left:-80px}
     .stage .monkey.tiny{width:118px;margin-left:-59px}
     .stage .predator{width:180px;margin-left:-90px}
+    .stage .worker{width:130px;margin-left:-65px}
+    .stage .worker.roller{width:180px;margin-left:-90px}
+    .stage .prop2{width:80px;margin-left:-40px}
+    .stage .prop2.rockp{width:96px;margin-left:-48px}
+    .stage .prop2.minep{width:104px;margin-left:-52px}
     .stage .predator.bird{width:160px;margin-left:-80px}
     .stage .predator.small{width:140px;margin-left:-70px}
     .stage .predator.snake.big{width:215px;margin-left:-108px}
@@ -353,7 +358,7 @@
   .canopy{position:absolute;inset:0;z-index:1;pointer-events:none;display:none}
   body[data-canopy] .canopy{display:block}
   body[data-canopy] .stage .foliage{visibility:hidden}
-  .canopy svg{position:absolute;left:-10px;width:calc(100% + 20px);display:block}
+  .canopy>svg{position:absolute;left:-10px;width:calc(100% + 20px);display:block}
   .canopy .cfar{bottom:0;height:calc(var(--mb,40px) + 96px)}
   .canopy .cnear{bottom:0;height:calc(var(--mb,40px) + 4px)}
   .canopy .ctrunk{bottom:0;height:100%;width:78px;left:-34px}
@@ -501,6 +506,42 @@
   .predator.speak .hsay{opacity:1}
   .predator.paused svg,.predator.paused .legs rect{animation-play-state:paused}
   .predator.human svg{animation:hbob .32s ease-in-out infinite alternate}
+  /* habitat loss: people working on the forest itself, never on the monkey */
+  .worker{position:absolute;left:50%;width:170px;margin-left:-85px;pointer-events:none;z-index:2}
+  .worker.roller{width:230px;margin-left:-115px}
+  .worker svg,.prop2 svg{display:block;width:100%;height:auto;overflow:visible}
+  .incan{z-index:auto}
+  .worker .lg{transform-box:fill-box;transform-origin:50% 6%;animation:wstride .34s ease-in-out infinite alternate}
+  .worker .lg+.lg{animation-direction:alternate-reverse}
+  .worker.still .lg{animation:none}
+  @keyframes wstride{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+  .worker.on.k-chainsaw .wtool{animation:wjit .05s linear infinite alternate}
+  @keyframes wjit{to{transform:translate(1.2px,-1.2px)}}
+  .worker.on.k-handsaw .wtool{animation:wsaw .36s ease-in-out infinite alternate}
+  @keyframes wsaw{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+  .worker.on.k-jackhammer .wtool,.worker.on.k-jackhammer .wbody{animation:wjack .07s linear infinite alternate}
+  @keyframes wjack{to{transform:translateY(2.6px)}}
+  .worker.on.k-shovel .wtool{transform-box:view-box;transform-origin:134px 93px;animation:wdig .9s ease-in-out infinite}
+  @keyframes wdig{0%,100%{transform:rotate(0)}40%{transform:rotate(12deg)}70%{transform:rotate(-20deg)}}
+  .worker.roller .drum,.worker.roller .rwheel{transform-box:fill-box;transform-origin:50% 50%;animation:wspin .9s linear infinite}
+  .worker.roller.still .drum,.worker.roller.still .rwheel{animation-play-state:paused}
+  .worker.roller .rbody{animation:wjack .12s linear infinite alternate}
+  @keyframes wspin{to{transform:rotate(360deg)}}
+  .worker .sfxw{position:absolute;left:62%;top:-2%;font-weight:900;font-size:19px;color:#fff3b8;-webkit-text-stroke:1.5px #3a2a10;paint-order:stroke fill;white-space:nowrap;opacity:0;transition:opacity .15s;transform-origin:0 100%}
+  .worker.on .sfxw{opacity:1;animation:sfxw .22s ease-in-out infinite alternate}
+  @keyframes sfxw{from{transform:rotate(3deg)}to{transform:rotate(-5deg) scale(1.08)}}
+  .prop2{position:absolute;left:50%;width:100px;margin-left:-50px;pointer-events:none;z-index:2}
+  .prop2.plant{width:34px;margin-left:-17px}
+  .prop2.rockp{width:120px;margin-left:-60px}
+  .prop2.minep{width:130px;margin-left:-65px}
+  .worker.k-miner .wtool{transform-box:view-box;transform-origin:140px 114px;transform:rotate(-62deg)}
+  .worker.on.k-miner .wtool{animation:wpick .9s ease-in infinite}
+  @keyframes wpick{0%{transform:rotate(-66deg)}55%{transform:rotate(-80deg)}78%{transform:rotate(4deg)}88%{transform:rotate(0)}100%{transform:rotate(-66deg)}}
+  .worker .lamp{animation:lampglow 1.4s ease-in-out infinite alternate}
+  @keyframes lampglow{to{opacity:.55}}
+  .chip{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;z-index:7;pointer-events:none}
+  .road{position:absolute;height:11px;z-index:2;pointer-events:none;background:#77736c;border-top:2px solid #5d5a54;border-radius:3px;background-image:linear-gradient(90deg,#e8e2c4 0 18px,transparent 18px 36px);background-size:36px 2px;background-repeat:repeat-x;background-position:0 4px}
+  .road.incan{z-index:auto}
   @keyframes hbob{to{transform:translateY(-4px) rotate(-2deg)}}
   body[data-river] .th-lake .swell,body[data-river] .th-lake .surf{display:none}
   .btitle h2{white-space:nowrap;overflow:hidden}
@@ -1522,7 +1563,7 @@ const RANGES_AS={"Macaca cyclopis": ["taiwan"], "Macaca fascicularis": ["banglad
 Object.entries(C_AS).forEach(([id,c])=>{ c.reg='as'; if(!c.lbl) c.lbl=AS_CEN[id]; C[id]=c; });
 Object.assign(RANGES,RANGES_AS);
 const CHIMP_GOODALL="In 1960, scientist Jane Goodall watched a chimpanzee at Gombe in Tanzania use a grass stem to fish termites out of a mound. It showed the world that humans aren't the only animals that make and use tools.";
-const CHIMP_FACT="Chimpanzees use tools: they poke grass stems into termite mounds to “fish” for termites and crack nuts open with stone hammers. They share about 98% of their DNA with us.";
+const CHIMP_FACT="Chimpanzees use tools: they poke grass stems into termite mounds to “fish” for termites, and some groups crack nuts open with stone hammers. Their DNA is about 98.8% the same as ours.";
 const FACT_ANY={"Ateles geoffroyi": "Spider monkeys swing through the treetops using their long tails like a fifth hand. They have almost no thumbs, which turns their hands into perfect swinging hooks.", "Alouatta palliata": "Named for the golden \"mantle\" of long fur on its sides. Its deep roars carry for more than a mile through the forest, especially at dawn.", "Alouatta caraya": "Adult males are black and females are golden, so a couple looks like two different species. They rest for much of the day while they digest the leaves they eat.", "Saguinus geoffroyi": "It's the only tamarin that lives in Central America, and its range reaches just into northwestern Colombia.", "Papio anubis": "Olive baboons get their name from their greenish-gray fur, which looks olive-colored from a distance. They have the widest range of any baboon, stretching across Africa from Mali to Ethiopia and Tanzania.", "Piliocolobus badius": "Red colobus monkeys have a stomach with several chambers, like a cow's, full of helpful bacteria that break down tough leaves. Western red colobus need large, old forests, and hunting has made them rare.", "Procolobus verus": "The olive colobus is the smallest colobus monkey. Moms carry newborns in their mouths for the first few weeks, which is very unusual for a monkey. It often travels with other monkeys that help it spot danger.", "Cercopithecus erythrogaster": "Red-bellied monkeys live only in a small corner of West Africa. Some villages protect them in sacred forests, which has helped this rare monkey survive.", "Papio cynocephalus": "Yellow baboons are slim, long-legged baboons with yellowish fur. One group has been studied by scientists since 1971, one of the longest studies of any wild animal.", "Cercopithecus albogularis": "Samango monkeys have a white throat collar and are one of the few monkeys in eastern and southern Africa that live mostly in forest.", "Colobus angolensis": "The Angolan colobus has long white shoulder fur and a tail that turns white toward the tip. Despite its name, it is more common in countries east of Angola.", "Piliocolobus tephrosceles": "Where chimpanzees hunt red colobus monkeys, the colobus males band together and bravely chase the chimps away to protect their group.", "Cercocebus agilis": "Agile mangabeys live in swampy forests and give a loud \"whoop-gobble\" call to tell other groups where they are. Their strong teeth crack hard seeds and nuts.", "Papio ursinus": "Chacma baboons are the largest baboons. In dry places they can go for days without drinking, getting water from juicy plants and digging in dry riverbeds.", "Macaca mulatta": "Few primates besides humans live in so many places: rhesus macaques range from Afghanistan all the way to China's east coast, from mountain forests to busy cities.", "Semnopithecus schistaceus": "These langurs live high in Himalayan forests, where they can be found sitting in the snow. Langurs have huge, many-chambered stomachs that help them digest tough leaves.", "Trachypithecus phayrei": "In Bengali it's called the chashma bandor, the spectacled monkey, because of the white rings around its eyes. It lives in forests from Bangladesh and northeast India into Myanmar.", "Pygathrix nemaeus": "Nicknamed the queen of primates for its costume-like colors: a golden face, white whiskers, maroon legs, black hands and white forearms like long gloves. It lives in the forests of Vietnam, Laos and northeastern Cambodia.", "Pygathrix nigripes": "Black-shanked doucs are among the world's most colorful monkeys, with a bluish face, yellow eye-rings and black legs. They live only in southern Vietnam and eastern Cambodia.", "Presbytis femoralis": "Raffles' banded langurs live only in southern Peninsular Malaysia and Singapore, and just a few hundred are left. They're named after Stamford Raffles, who founded modern Singapore."};   // place-neutral facts for species seen outside their home country
 const SPECIES={};
 const SPKEYS=['m','sci','st','size','fact','food','foodTxt','alt','altTxt','pred','predE','pred2','pred2E','pred2Alt','noPool','look','baby','babyNote'];
@@ -1627,6 +1668,7 @@ function monkeySVG(L){
   s+=`<ellipse cx="100" cy="185" rx="${L.thick?44:40}" ry="44" fill="${fur}"/>`;
   if(L.back) s+=`<ellipse cx="100" cy="166" rx="${L.thick?40:36}" ry="20" fill="${L.back}"/>`;
   s+=`<ellipse cx="100" cy="193" rx="25" ry="30" fill="${belly}"/>`;
+  if(L.rumpTuft) s+=`<ellipse cx="100" cy="228" rx="11" ry="6" fill="${L.rumpTuft}"/><ellipse cx="93" cy="231" rx="5" ry="4" fill="${L.rumpTuft}"/><ellipse cx="107" cy="231" rx="5" ry="4" fill="${L.rumpTuft}"/>`;   // young chimp's white rump tuft, peeking out underneath
   if(L.sac) s+=`<ellipse cx="100" cy="146" rx="22" ry="15" fill="${L.sac}"/><ellipse cx="94" cy="142" rx="7" ry="4" fill="#fff" opacity=".2"/>`;
   if(L.chest) s+=`<path d="M86 160 Q100 172 114 160 Q108 178 114 196 Q100 186 86 196 Q92 178 86 160Z" fill="${L.chest}"/>`;
   if(L.cape){ const d=L.smallCape?208:236;
@@ -1680,6 +1722,7 @@ function monkeySVG(L){
   if(L.ring) s+=`<ellipse cx="100" cy="99" rx="41" ry="40" fill="${L.ring}"/>`;
   if(L.topknot) s+=`<path d="M84 50 Q88 24 98 40 Q102 18 108 40 Q116 26 118 52 Q100 44 84 50Z" fill="${L.topknot}"/>`;
   if(L.cap) s+=`<path d="M60 80 Q100 30 140 80 Q100 62 60 80Z" fill="${L.cap}"/>`;
+  if(L.foreTri) s+=`<path d="M88 60 L112 60 L100 82Z" fill="${L.foreTri}"/>`;
   if(L.toque) s+=`<path d="M58 72 Q60 40 100 38 Q140 40 142 72 Q120 58 100 62 Q80 58 58 72Z" fill="${L.toque}"/><path d="M100 44 L78 66 M100 44 L92 66 M100 44 L108 66 M100 44 L122 66" stroke="rgba(0,0,0,.18)" stroke-width="2"/>`;
   if(L.punk) s+=`<path d="M74 52 L60 8 L86 40 L84 0 L100 36 L108 0 L114 38 L134 8 L124 50Z" fill="${L.punk}"/>`;
   if(L.crest){
@@ -2574,12 +2617,12 @@ function showCountry(id,sp){
     c.alt=[t(1)[0],t(2)[0]]; c.altTxt=`${t(1)[1]} & ${t(2)[1].toLowerCase()} from the snack stand`;
     tIdx=(tIdx+3)%TOURIST.length;
   }
-  if(C[id].sp>0){ pickFavorite(c,id); pickBabySnacks(c); }
+  if(C[id].sp>0){ pickFavorite(c,id); pickBabySnacks(c); applyVFood(c); }
   if(c.food==='🌱'&&ROOTY.test(c.foodTxt||'')) c.food='⟦roots⟧';   // roots and bulbs, not a seedling
   if(c.alt&&ROOTY.test(c.altTxt||'')) c.alt=c.alt.map(e=>e==='🌱'?'⟦roots⟧':e);
   if(C[id].sp>0) bugify(c,id);
   c.leaf=pickLeaf(c,id);
-  pickPred2(c,id);
+  pickPreds(c,id);
   if(c.sci==='Pan troglodytes') c.fact=c.pred2==='Victorian animal collector'?CHIMP_GOODALL:CHIMP_FACT;   // the Jane Goodall fact only comes with the scientist scene
   CUR=c; hint.style.display='none'; currentId=id; setAfTheme(id); document.body.toggleAttribute('data-river', id==='mozambique');   // the Zambezi flows; Lake Malawi stays calm primeMouths(c);
   stage.classList.add('active');
@@ -2873,9 +2916,10 @@ function bugKind(e,name,id){ const n=String(name||'').toLowerCase(); if(!/🦗|�
   const r=C[id]&&C[id].reg, at=AF_THEME[id], st=AS_THEME[id], rnd=a=>a[Math.floor(Math.random()*a.length)];
   const afForest=r==='af'&&['for','congo','gab','vir'].includes(at);
   if(/moth/.test(n)) return 'moth'; if(/cricket/.test(n)) return 'cricket'; if(/grub|bark|dig/.test(n)) return 'grub';
-  if(/caterpillar|worm/.test(n)) return SOUTHAF.has(id)?'mopane':'caterpillar';
+  if(/caterpillar|worm/.test(n)) return 'caterpillar';
+  if(/termite/.test(n)) return 'termite'; if(/locust/.test(n)) return 'locust'; if(/grasshopper/.test(n)) return 'grasshopper'; if(/beetle/.test(n)) return 'beetle'; if(/larva/.test(n)) return 'grub';
+  return null;   // verified foods only: no regional insect swaps
   if(/\bants?\b/.test(n)) return r==='am'?'leafcutter':'weaver';
-  if(/grasshopper|locust/.test(n)) return (r==='af'&&!afForest&&Math.random()<.5)?'locust':'grasshopper';
   if(r==='am') return rnd(['katydid','katydid','stick','beetle','grasshopper']);
   if(r==='af') return afForest?rnd(['katydid','termite','beetle']):rnd(['termite','termite','grasshopper','locust','beetle']);
   if(r==='as') return ['snow','pine','tw','mtf'].includes(st)?rnd(['cicada','cicada','grasshopper']):rnd(['cicada','katydid','stick','beetle']);
@@ -2887,6 +2931,7 @@ const GENERIC_FRUIT=/^(ripe|wild|soft|fallen|tiny|small|unripe)? ?fruits?$|^(sma
 function fsKind(e,name,id){ const n=String(name||'').toLowerCase(), r=C[id]&&C[id].reg, at=AF_THEME[id], st=AS_THEME[id], rnd=a=>a[Math.floor(Math.random()*a.length)];
   const sp=[[/bush mango/,'fs_bushmango'],[/jujube/,'fs_jujube'],[/jamun/,'fs_jamun'],[/wild mango/,'fs_wildmango'],[/açaí|acai/,'fs_acai'],[/jabuticaba/,'fs_jabuticaba'],[/african cherr/,'fs_africancherry'],[/acorn/,'fs_acorn'],[/cedar/,'fs_cedarcone'],[/acacia seed/,'fs_acaciapod'],[/palm nut/,'fs_palmnut']];
   for(const [re,k] of sp) if(re.test(n)) return [k,null];
+  return null;   // verified foods only: no regional fruit or seed swaps
   if(GENERIC_FRUIT.test(n)){ const unripe=/unripe/.test(n);
     if(r==='am'&&FRUITS[id]&&!unripe){ const f=rnd(FRUITS[id]), sub=fsKind(f[0],f[1],id); return sub?[sub[0],f[1]]:[fruitTok(f[0],f[1]),f[1]]; }
     if(unripe) return ['fs_greenfig','Unripe figs'];
@@ -2910,6 +2955,7 @@ const FLNECTAR={fl_balsa:'Balsa-flower nectar',fl_erythrina:'Coral-tree nectar',
 function flowerKind(e,name,id){ const n=String(name||'').toLowerCase(); if(!/🌸|🌺|🌼/.test(e)) return null; if(!/flower|blossom|nectar|bud/.test(n)) return null;
   const r=C[id]&&C[id].reg, at=AF_THEME[id], st=AS_THEME[id], mt=AM_THEME[id], rnd=a=>a[Math.floor(Math.random()*a.length)], nect=/nectar/.test(n);
   if(/cherry/.test(n)) return 'fl_sakura'; if(/acacia/.test(n)) return 'fl_acacia'; if(/baobab/.test(n)) return 'fl_baobab';
+  return null;   // verified foods only: no regional flower swaps
   if(r==='am'){ const cen=['maya','volc'].includes(mt); return nect?rnd(cen?['fl_balsa','fl_erythrina']:['fl_balsa','fl_inga','fl_erythrina']):rnd(cen?['fl_erythrina','fl_balsa','fl_inga']:['fl_passion','fl_inga','fl_erythrina']); }
   if(r==='af'){ if(at==='atlas') return 'fl_almond'; if(['for','congo','gab','vir'].includes(at)) return rnd(['fl_kigelia','fl_erythrina']);
     if(at==='hil') return rnd(nect?['fl_aloe','fl_protea']:['fl_protea','fl_aloe']); if(['vic','delta','lake','namib'].includes(at)) return rnd(nect?['fl_aloe','fl_kigelia']:['fl_aloe','fl_baobab','fl_acacia']);
@@ -2972,6 +3018,151 @@ let lastPhew='';
 function pickPhew(id){ const L=PHEW_LANG[PHEW_BY[id]];
   if(L&&Math.random()<.45){ const i=Math.floor(Math.random()*L.w.length); lastPhew=L.w[i]; return `${L.w[i]}<small class="phewg">${L.lang}: “${L.g[i]}”</small>`; }
   let t; do{ t=PHEW_EN[Math.floor(Math.random()*PHEW_EN.length)]; }while(t===lastPhew&&PHEW_EN.length>1); lastPhew=t; return t; }
+/* ---------------- habitat loss: for species with no well-documented natural predator, the threat the sources name is people clearing their forest.
+   The workers only ever work on the forest (a tree, bamboo, rock or ground), never on the monkey. ---------------- */
+const SKINS=['#f2c9a8','#e0ac82','#c68a5e','#8d5a3b','#5e3b26'];
+function workerSVG(k,sk){
+  const H={chainsaw:[[152,100],[140,120]],handsaw:[[146,116],null],shovel:[[150,118],[134,93]],jackhammer:[[164,96],[140,96]],miner:[[142,114],[130,118]]}[k], M=k==='miner', sh=M?'#3c4a58':'#5b7fa6';
+  const arm=(x0,y0,h)=>h?`<path d="M${x0} ${y0} Q${(x0+h[0])/2} ${Math.max(y0,h[1])+10} ${h[0]} ${h[1]}" stroke="${sh}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="${h[0]}" cy="${h[1]}" r="6.5" fill="${sk}"/>`:`<path d="M${x0} ${y0} Q${x0-6} ${y0+20} ${x0-2} ${y0+34}" stroke="${sh}" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="${x0-2}" cy="${y0+36}" r="6.5" fill="${sk}"/>`;
+  let tool='';
+  if(k==='chainsaw'){ tool=`<rect x="166" y="109" width="60" height="12" rx="6" fill="#b4bac0"/><rect x="166" y="109" width="60" height="12" rx="6" fill="none" stroke="#3a3a3a" stroke-width="2.4" stroke-dasharray="4 3"/>
+    <rect x="136" y="103" width="34" height="26" rx="7" fill="#f26b1d"/><rect x="141" y="108" width="14" height="8" rx="2" fill="#2a2a2a" opacity=".55"/><path d="M144 104 Q152 90 164 104" stroke="#2a2a2a" stroke-width="4.5" fill="none"/>`; }
+  if(k==='handsaw'){ let t=''; for(let x=154;x<224;x+=6) t+=`L${x+3} ${131-(x-154)*.06} L${x+6} ${127-(x-154)*.06} `;
+    tool=`<path d="M150 110 L226 114 L226 123 L150 128Z" fill="#c9d0d5"/><path d="M150 127 ${t}" stroke="#8a9298" stroke-width="1.6" fill="none"/><path d="M134 106 h18 v22 h-18 q-5 -11 0 -22Z" fill="#a0703a"/><rect x="139" y="112" width="8" height="10" rx="3" fill="#7a5028"/>`; }
+  if(k==='shovel') tool=`<path d="M128 84 L182 168" stroke="#a0703a" stroke-width="6" stroke-linecap="round"/><path d="M172 160 L200 170 L196 194 Q184 200 172 190Z" fill="#a2aab0" stroke="#6a7278" stroke-width="2"/><path d="M122 80 L136 88" stroke="#2a2a2a" stroke-width="6" stroke-linecap="round"/>`;
+  if(M) tool=`<path d="M136 120 L200 152" stroke="#9a6a3a" stroke-width="6" stroke-linecap="round"/><path d="M188 128 Q204 138 210 160 Q205 146 194 138 Q200 152 196 172 Q188 150 180 142Z" fill="#7a828a" stroke="#4a5258" stroke-width="2" stroke-linejoin="round"/>`;
+  if(k==='jackhammer') tool=`<rect x="134" y="92" width="36" height="8" rx="4" fill="#2a2a2a"/><rect x="142" y="98" width="20" height="52" rx="5" fill="#f2c01e"/><rect x="146" y="112" width="12" height="22" rx="2" fill="#3a3a3a" opacity=".45"/><rect x="149" y="150" width="6" height="42" fill="#8a9298"/><path d="M149 192 l3 7 l3 -7Z" fill="#8a9298"/>`;
+  const leg=x=>`<g class="lg"><rect x="${x}" y="136" width="15" height="50" rx="6" fill="#3d5a80"/><rect x="${x-4}" y="182" width="23" height="12" rx="5" fill="#5a3a22"/></g>`;
+  return `<svg viewBox="0 0 240 200"><g class="wlegs">${leg(80)}${leg(102)}</g><g class="wbody">${arm(86,98,H[1])}
+    <path d="M70 92 Q64 132 74 142 L124 142 Q132 130 126 92 Q112 80 98 80 Q84 80 70 92Z" fill="${sh}"/>
+    ${M?`<path d="M76 95 Q71 128 79 140 L119 140 Q127 128 121 95 Q110 88 98 88 Q86 88 76 95Z" fill="#2c3846"/><path d="M84 92 L84 140 M112 92 L112 140" stroke="#e8d44a" stroke-width="4"/><rect x="74" y="122" width="50" height="5" fill="#e8d44a"/><circle cx="90" cy="108" r="4" fill="#6a6258" opacity=".45"/><circle cx="108" cy="132" r="5" fill="#6a6258" opacity=".4"/>`
+      :`<path d="M76 95 Q71 128 79 140 L119 140 Q127 128 121 95 Q110 88 98 88 Q86 88 76 95Z" fill="#ff8a1e"/>
+    <rect x="73" y="112" width="52" height="6" fill="#eef0ee"/><rect x="75" y="126" width="48" height="6" fill="#eef0ee"/><path d="M98 89 L98 140" stroke="#d8650e" stroke-width="2"/>`}
+    <ellipse cx="100" cy="58" rx="23" ry="24" fill="${sk}"/><ellipse cx="86" cy="62" rx="4.5" ry="6.5" fill="${sk}" stroke="rgba(0,0,0,.15)"/>
+    <circle cx="113" cy="55" r="3.2" fill="#2a1a10"/><path d="M107 47 L118 46" stroke="#3a2a1a" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M121 58 Q129 62 122 67" fill="${sk}" stroke="rgba(0,0,0,.18)" stroke-width="1.4"/><path d="M109 72 Q115 74 120 71" stroke="#6a2a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M74 50 Q74 22 100 20 Q126 22 128 48Z" fill="${M?'#f4f2ea':'#f2c01e'}"/><path d="M68 50 Q100 42 138 50 Q136 57 100 54 Q70 57 68 50Z" fill="${M?'#d8d4c8':'#e0ac10'}"/><rect x="96" y="21" width="8" height="27" rx="3" fill="${M?'#d8d4c8':'#e0ac10'}"/>
+    ${M?`<path class="lamp" d="M128 36 L178 22 L178 56Z" fill="#fff6b0" opacity=".35"/><rect x="118" y="30" width="12" height="12" rx="3" fill="#3a3a3a"/><circle cx="128" cy="36" r="4.5" fill="#fff6b0"/><circle cx="104" cy="66" r="3.5" fill="#6a6258" opacity=".35"/>`:''}
+    </g><g class="wtool">${tool}</g><g class="wbody">${arm(112,98,H[0])}</g></svg>`;
+}
+function rollerSVG(sk){ let sp=''; for(let a=0;a<360;a+=45) sp+=`<path d="M246 158 L${(246+34*Math.cos(a*Math.PI/180)).toFixed(1)} ${(158+34*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#6a7278" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 300 200"><g class="rbody"><rect x="50" y="108" width="168" height="38" rx="9" fill="#f2c01e"/><rect x="50" y="128" width="168" height="6" fill="#2a2a2a" opacity=".25"/>
+    <path d="M68 110 L74 50 L152 50 L158 110Z" fill="#f2c01e"/><path d="M82 58 L146 58 L150 104 L78 104Z" fill="#bfe0f0"/><rect x="64" y="42" width="100" height="11" rx="4" fill="#e0ac10"/>
+    <path d="M100 104 Q100 90 116 88 Q132 90 132 104Z" fill="#ff8a1e"/><circle cx="116" cy="78" r="11" fill="${sk}"/><path d="M104 75 Q104 63 116 62 Q128 63 128 75Z" fill="#f2c01e"/><circle cx="122" cy="78" r="1.8" fill="#2a1a10"/>
+    <rect x="178" y="78" width="10" height="32" rx="2" fill="#3a3a3a"/><path d="M204 116 L240 120" stroke="#e0ac10" stroke-width="12" stroke-linecap="round"/></g>
+    <g class="rwheel"><circle cx="82" cy="164" r="31" fill="#2a2a2a"/><circle cx="82" cy="164" r="12" fill="#9a9a9a"/><path d="M82 134 L82 194 M52 164 L112 164" stroke="#4a4a4a" stroke-width="4"/></g>
+    <g class="drum"><circle cx="246" cy="158" r="38" fill="#9aa2a8"/>${sp}<circle cx="246" cy="158" r="38" fill="none" stroke="#5a6268" stroke-width="4"/><circle cx="246" cy="158" r="10" fill="#e0ac10"/></g></svg>`; }
+function propSVG(kind){
+  const leaves=`<circle cx="60" cy="58" r="34" fill="#3f7f48"/><circle cx="34" cy="74" r="22" fill="#4e8f52"/><circle cx="86" cy="72" r="24" fill="#357040"/><circle cx="58" cy="30" r="23" fill="#4e8f52"/><circle cx="74" cy="44" r="12" fill="#5fa060"/>`;
+  if(kind==='tree') return `<svg viewBox="0 0 120 170"><rect x="52" y="150" width="16" height="20" rx="2" fill="#6a4a2e"/><ellipse cx="60" cy="150" rx="8" ry="2.4" fill="#e8c890" class="ring" opacity="0"/>
+    <g class="ttop"><rect x="52" y="78" width="16" height="73" rx="4" fill="#6a4a2e"/><path d="M57 92 L57 140" stroke="#4e3420" stroke-width="2" opacity=".6"/>${leaves}</g><path class="cut" d="M51 146 L61 150 L51 154Z" fill="#e8c890" opacity="0"/></svg>`;
+  if(kind==='dugtree') return `<svg viewBox="0 0 120 170"><g class="ttop"><path d="M50 170 Q44 162 38 168 M70 170 Q76 160 84 168 M60 170 L60 176" stroke="#6a4a2e" stroke-width="4" fill="none"/><rect x="52" y="78" width="16" height="92" rx="4" fill="#6a4a2e"/>${leaves}</g>
+    <path class="mound" d="M-30 170 Q-6 140 22 170Z" fill="#7a5530" transform="scale(1 0)" style="transform-box:fill-box;transform-origin:50% 100%"/><ellipse class="hole" cx="40" cy="170" rx="22" ry="5" fill="#3e2a16" opacity="0"/></svg>`;
+  if(kind==='bamboo'){ const culm=(x,h,c,b=170)=>{ let n=''; for(let y=b-28;y>b-h;y-=28) n+=`<rect x="${x-1}" y="${y}" width="12" height="3" fill="#5e8a2a"/>`; return `<rect x="${x}" y="${b-h}" width="10" height="${h}" rx="3" fill="${c}"/>${n}<path d="M${x+10} ${b+30-h} q16 -6 26 2 M${x} ${b+44-h} q-16 -6 -24 4" stroke="#4e8a32" stroke-width="5" fill="none" stroke-linecap="round"/>`; };
+    return `<svg viewBox="0 0 120 170">${culm(66,150,'#8ab84a')}${culm(84,128,'#7aa83a')}<rect x="44" y="154" width="12" height="16" rx="2" fill="#7aa83a"/><g class="ttop">${culm(45,124,'#94c454',154)}</g><path class="cut" d="M43 150 L52 154 L43 158Z" fill="#e8f0c8" opacity="0"/></svg>`; }
+  if(kind==='mine'||kind==='mine-sapphire'||kind==='mine-gold'||kind==='mine-coal'){ const g=kind.split('-')[1];
+    const gem=g==='sapphire'?`<path d="M34 150 l6 6 l-6 7 l-6 -7Z" fill="#3a6ad8" stroke="#a8c4ff" stroke-width="1.2"/>`:g==='gold'?`<path d="M28 158 q4 -8 10 -6 q6 2 4 8 q-6 4 -14 -2Z" fill="#f2c01e" stroke="#b88a10" stroke-width="1"/>`:g==='coal'?`<path d="M27 160 l6 -8 l9 2 l2 7 l-8 4Z" fill="#1e1e1e"/>`:'';
+    return `<svg viewBox="0 0 140 170"><g class="ttop"><rect x="106" y="96" width="12" height="74" rx="3" fill="#6a4a2e"/><circle cx="112" cy="74" r="26" fill="#3f7f48"/><circle cx="94" cy="88" r="16" fill="#4e8f52"/><circle cx="128" cy="86" r="17" fill="#357040"/><circle cx="112" cy="50" r="16" fill="#4e8f52"/></g>
+    <ellipse class="pit" cx="34" cy="166" rx="30" ry="8" fill="#3e2a16" style="transform-box:fill-box;transform-origin:50% 50%;transform:scale(.05)"/>
+    <g class="pile" style="transform-box:fill-box;transform-origin:50% 100%;transform:scale(1,.04)"><path d="M54 170 Q74 128 100 170Z" fill="#8a6038"/><circle cx="68" cy="160" r="5" fill="#8a8a84"/><circle cx="84" cy="164" r="4" fill="#9a9890"/><circle cx="76" cy="150" r="3.5" fill="#7a7a74"/></g>
+    ${gem?`<g class="gem" opacity="0">${gem}<path d="M34 140 v-8 M34 140 v8 M26 140 h-6 M42 140 h6" stroke="#fffbe0" stroke-width="2" stroke-linecap="round" transform="translate(0 6)"/></g>`:''}</svg>`; }
+  if(kind==='rock') return `<svg viewBox="0 0 140 100"><g class="rl"><path d="M8 98 Q2 54 38 32 Q56 22 70 22 L62 48 L72 64 L64 98Z" fill="#8c8a82"/><path d="M20 70 Q30 52 46 46" stroke="#a8a69c" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    <g class="rr"><path d="M70 22 Q92 18 108 28 Q136 46 132 98 L64 98 L72 64 L62 48Z" fill="#7c7a72"/></g><path class="crack" d="M70 22 L62 48 L72 64 L64 98" stroke="#3a3a36" stroke-width="3" fill="none" opacity="0"/></svg>`;
+  if(kind==='plant'){ const c=['#f2c4d0','#fff2a8','#ffffff','#f8b878'][Math.floor(Math.random()*4)];
+    return `<svg viewBox="0 0 40 40"><path d="M20 40 Q10 22 3 16 M20 40 Q21 18 18 4 M20 40 Q30 22 37 14" stroke="#3f8a3a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="18" cy="5" r="4.5" fill="${c}"/><circle cx="4" cy="16" r="3.4" fill="${c}"/></svg>`; }
+}
+// synthesized work sounds (no recordings)
+function hlSound(k,dur,pan){ if(!sfxReady()) return; const d=sfxOut(1.25,pan), t=AC.currentTime+.02;
+  if(k==='chainsaw'){ const o=AC.createOscillator(); o.type='sawtooth'; o.frequency.setValueAtTime(64,t); o.frequency.linearRampToValueAtTime(152,t+.4); o.frequency.setValueAtTime(152,t+dur*.55); o.frequency.linearRampToValueAtTime(128,t+dur);
+    const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2000; lp.Q.value=1.6; const am=AC.createGain(); am.gain.value=.6; const lfo=AC.createOscillator(); lfo.frequency.value=31; const lg=AC.createGain(); lg.gain.value=.38; lfo.connect(lg); lg.connect(am.gain);
+    const g=AC.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.15,t+.1); g.gain.setValueAtTime(.15,t+dur-.2); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(lp); lp.connect(am); am.connect(g); g.connect(d); o.start(t); o.stop(t+dur+.05); lfo.start(t); lfo.stop(t+dur+.05); noiseSweep(d,t+.3,dur-.3,.05,'bandpass',3200,2600,1.2,.1); }
+  if(k==='handsaw') for(let i=0;i*.36<dur;i++) noiseSweep(d,t+i*.36,.3,.13,'bandpass',i%2?1700:2500,i%2?2500:1700,3,.07);
+  if(k==='shovel') for(let i=0;i*.9<dur;i++){ const tt=t+i*.9; noiseSweep(d,tt+.25,.24,.15,'bandpass',900,380,1.4,.02); sweepTone(d,'sine',150,58,tt+.36,.16,.28); noiseSweep(d,tt+.62,.2,.07,'bandpass',2200,1300,1,.01); }
+  if(k==='miner') for(let i=0;i*.9<dur;i++){ const tt=t+i*.9+.7; sweepTone(d,'triangle',2400,1900,tt,.09,.11); sweepTone(d,'sine',3600,3000,tt,.05,.05); sweepTone(d,'sine',150,60,tt,.14,.24); noiseSweep(d,tt,.14,.12,'bandpass',1800,600,1,.003); noiseSweep(d,tt+.16,.22,.05,'bandpass',3000,1800,2,.02); }
+  if(k==='jackhammer') for(let i=0;i/14<dur;i++){ const tt=t+i/14; noiseSweep(d,tt,.05,.15,'bandpass',1500,900,1.4,.004); sweepTone(d,'square',112,70,tt,.04,.045,['lowpass',600,1]); }
+  if(k==='steamroller'){ const o=AC.createOscillator(); o.type='sawtooth'; o.frequency.value=46; const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=340; const am=AC.createGain(); am.gain.value=.55; const lfo=AC.createOscillator(); lfo.frequency.value=7; const lg=AC.createGain(); lg.gain.value=.4; lfo.connect(lg); lg.connect(am.gain);
+    const g=AC.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.3,t+.5); g.gain.setValueAtTime(.3,t+dur-.6); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(lp); lp.connect(am); am.connect(g); g.connect(d); o.start(t); o.stop(t+dur+.05); lfo.start(t); lfo.stop(t+dur+.05); } }
+function hlThud(k,pan){ if(!sfxReady()) return; const d=sfxOut(1.6,pan), t=AC.currentTime+.02;
+  if(k==='rock'){ noiseSweep(d,t,.16,.24,'bandpass',2600,700,1,.002); sweepTone(d,'sine',210,70,t,.22,.3); return; }
+  if(k==='crunch'){ noiseSweep(d,t,.12,.12,'bandpass',1300,600,1.2,.005); return; }
+  sweepTone(d,'sawtooth',190,95,t,.55,.05,['bandpass',520,5]); sweepTone(d,'sine',92,40,t+.62,.32,.34); noiseSweep(d,t+.62,.45,.2,'lowpass',900,180,1,.005); }
+function chips(x,y,col,n,dir,par){ for(let i=0;i<n;i++){ const c=document.createElement('div'); c.className='chip'; c.style.background=col; c.style.width=c.style.height=(3+Math.random()*4)+'px'; par.appendChild(c);
+  const vx=(-dir*(20+Math.random()*60)), vy=-(30+Math.random()*50);
+  c.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+vx*.6}px,${y+vy}px)`,opacity:1,offset:.45},{transform:`translate(${x+vx}px,${y+30}px)`,opacity:0}],{duration:700+Math.random()*300,easing:'ease-out',fill:'forwards'}).finished.then(()=>c.remove()).catch(()=>c.remove()); } }
+async function habitatPass(dir,T,W,mb,ok){
+  stage.querySelectorAll('.react').forEach(e=>e.remove());
+  const can=document.body.hasAttribute('data-canopy'), cv=document.getElementById('canopy'), ph=isPhone();
+  const par=can?cv:stage, before=can?cv.querySelector('.cnear'):null, base=can?Math.round(mb*.35):mb-10;
+  const put=el=>{ if(can){ el.classList.add('incan'); par.insertBefore(el,before); } else par.appendChild(el); el.style.bottom=base+'px'; return el; };
+  const sk=SKINS[Math.floor(Math.random()*SKINS.length)], k=T.k, pan=-dir*.45, made=[];
+  const sr=()=>par.getBoundingClientRect();
+  // the bit of forest the person works on
+  let prop=null, plants=[], road=null;
+  const ww=k==='steamroller'?(ph?180:230):(ph?130:170), pw=ph?80:100;
+  const xp=-dir*Math.min(W*.12,ph?40:90);   // just off center, on the worker's side
+  if(k!=='steamroller'){ prop=put(document.createElement('div')); prop.className+=' prop2'+(T.prop==='rock'?' rockp':/^mine/.test(T.prop)?' minep':''); prop.innerHTML=`<div style="transform:scaleX(${dir})">${propSVG(T.prop)}</div>`; prop.style.transform=`translateX(${xp}px)`; made.push(prop);
+    prop.animate([{opacity:0},{opacity:1}],{duration:350,fill:'both'}); }
+  else { const stop=-dir*W*.04; for(let x=-W*.46;x<=W*.0;x+=ph?46:62){ const p=put(document.createElement('div')); p.className+=' prop2 plant'; p.innerHTML=propSVG('plant'); p.style.transform=`translateX(${dir*x}px)`; plants.push([dir*x,p]); made.push(p); }
+    road=put(document.createElement('div')); road.className+=' road'; road.style.bottom=(base+2)+'px'; road.style[dir>0?'left':'right']='0'; road.style.width='0px'; made.push(road); }
+  // the worker walks (or drives) in
+  const w=put(document.createElement('div')); w.className+=' worker k-'+k+(k==='steamroller'?' roller':''); made.push(w);
+  w.innerHTML=`<div class="wf" style="transform:scaleX(${dir})">${k==='steamroller'?rollerSVG(sk):workerSVG(k,sk)}</div><div class="sfxw"${dir<0?' style="left:auto;right:60%"':''}>${T.word}</div>`;
+  const xw=k==='steamroller'?-dir*W*.06:xp-dir*(ww*.55+pw*.02), x0=-dir*(W/2+ww/2+20);
+  hlSound(k==='steamroller'?'steamroller':k,k==='steamroller'?6.4:1.2,pan*1.6);
+  const walk=w.animate([{transform:`translateX(${x0}px)`},{transform:`translateX(${xw}px)`}],{duration:k==='steamroller'?3000:1500,easing:k==='steamroller'?'linear':'ease-out',fill:'forwards'});
+  if(k==='steamroller'){ // flatten the plants as the drum reaches them, and lay road behind
+    const front=x=>x+dir*ww*.36, t0=performance.now();
+    road.animate([{width:'0px'},{width:Math.max(0,W/2+dir*front(xw)*1)+'px'}],{duration:3000,easing:'linear',fill:'forwards'});
+    plants.forEach(([x,p])=>{ const f=(dir*(x-front(x0)))/(dir*(front(xw)-front(x0))); if(f>=0&&f<=1) setTimeout(()=>{ if(!ok()) return; hlThud('crunch',pan); p.animate([{transform:`translateX(${x}px) scaleY(1)`},{transform:`translateX(${x}px) scaleY(.12)`,filter:'brightness(.6)'}],{duration:180,fill:'forwards'}); },f*3000); });
+  }
+  await wait(700); if(!ok()) return false;
+  // the monkey hears it, gets a fright and leaves
+  monkey.classList.add('scared'); bubble.classList.add('scared');
+  const a=document.createElement('div'); a.className='alert'; a.textContent='❗'; a.style.bottom=(mb+monkey.offsetHeight*0.62)+'px'; a.style.marginLeft=(monkey.offsetWidth*0.32)+'px'; stage.appendChild(a);
+  await wait(650); if(!ok()) return false; a.remove();
+  monkey.classList.remove('pop','hop'); monkey.classList.add('running'); leavesUp(); const r=8*dir;
+  monkey.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dir*W*.18}px,-30px) rotate(${r}deg)`},{transform:`translate(${dir*W*.36}px,0) rotate(${r}deg)`},{transform:`translate(${dir*W*.54}px,-30px) rotate(${r}deg)`},{transform:`translate(${dir*W*.8}px,0) rotate(${r}deg)`}],{duration:1000,easing:'ease-out',fill:'forwards'});
+  await walk.finished.catch(()=>{}); if(!ok()) return false;
+  if(k==='steamroller'){ w.classList.add('on','still'); await wait(900); if(!ok()) return false; w.classList.remove('on','still');
+    const back=w.animate([{transform:`translateX(${xw}px)`},{transform:`translateX(${x0}px)`}],{duration:2600,easing:'ease-in',fill:'forwards'}); walk.cancel(); await back.finished.catch(()=>{}); if(!ok()) return false; }
+  else {
+    w.classList.add('still','on'); const dur=k==='shovel'||k==='miner'?2.7:2.1; hlSound(k,dur,pan); const MINE=/^mine/.test(T.prop);
+    const P=prop.querySelector('svg'), q=s=>P.querySelector(s);
+    const pr=()=>{ const b=P.getBoundingClientRect(), s=sr(); return {x:b.left-s.left, y:b.top-s.top, w:b.width, h:b.height}; };
+    const spray=setInterval(()=>{ if(!ok()) return; const b=pr();
+      if(k==='shovel') chips(b.x+b.w*(dir>0?.2:.8),b.y+b.h*.95,'#7a5530',4,dir,par);
+      else if(k==='miner') chips(b.x+b.w*(dir>0?.24:.76),b.y+b.h*.96,Math.random()<.5?'#7a5530':'#8a8a84',3,dir,par);
+      else if(k==='jackhammer') chips(b.x+b.w*.5,b.y+b.h*.3,'#9a988e',4,dir,par);
+      else chips(b.x+b.w*(dir>0?.42:.58),b.y+b.h*.88,'#e8c890',3,dir,par); },140); made.push({remove:()=>clearInterval(spray)});
+    if(MINE){ q('.pit').animate([{transform:'scale(.05)'},{transform:'scale(1)'}],{duration:dur*1000,fill:'forwards'}); q('.pile').animate([{transform:'scale(1,.04)'},{transform:'scale(1,1)'}],{duration:dur*1000,fill:'forwards'});
+      if(q('.gem')) setTimeout(()=>{ if(ok()&&q('.gem')) q('.gem').animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards'}); },dur*800);
+      q('.ttop').style.transformBox='view-box'; q('.ttop').style.transformOrigin='112px 170px'; q('.ttop').animate([{transform:'rotate(0)'},{transform:'rotate(7deg)'}],{duration:dur*1000,easing:'ease-in',fill:'forwards'}); }
+    else if(T.prop!=='rock'&&T.prop!=='dugtree'){ q('.cut').animate([{opacity:0},{opacity:1}],{duration:dur*700,fill:'forwards'}); q('.ttop').animate([{transform:'rotate(0)'},{transform:'rotate(1.5deg)'},{transform:'rotate(-1deg)'},{transform:'rotate(0)'}],{duration:300,iterations:Math.ceil(dur*3)}); }
+    if(T.prop==='dugtree'){ q('.mound').animate([{transform:'scale(1,.05)'},{transform:'scale(1,1)'}],{duration:dur*1000,fill:'forwards'}); q('.hole').animate([{opacity:0},{opacity:1}],{duration:dur*1000,fill:'forwards'});
+      q('.ttop').style.transformBox='view-box'; q('.ttop').style.transformOrigin='60px 170px'; q('.ttop').animate([{transform:'rotate(0)'},{transform:'rotate(10deg)'}],{duration:dur*1000,easing:'ease-in',fill:'forwards'}); }
+    if(T.prop==='rock') q('.crack').animate([{opacity:0},{opacity:1}],{duration:dur*900,fill:'forwards'});
+    await wait(dur*1000); clearInterval(spray); if(!ok()) return false; w.classList.remove('on');
+    // ...and the tree comes down (or the rock splits)
+    if(T.prop==='rock'){ hlThud('rock',pan); q('.rl').animate([{transform:'none'},{transform:'translate(-12px,3px) rotate(-9deg)'}],{duration:350,easing:'ease-out',fill:'forwards'}); q('.rr').animate([{transform:'none'},{transform:'translate(13px,3px) rotate(10deg)'}],{duration:350,easing:'ease-out',fill:'forwards'}); }
+    else { const t=q('.ttop'); t.style.transformBox='view-box'; t.style.transformOrigin=MINE?'112px 170px':T.prop==='dugtree'?'60px 170px':T.prop==='bamboo'?'50px 154px':'60px 150px'; hlThud('tree',pan);
+      t.animate([{transform:`rotate(${MINE?7:T.prop==='dugtree'?10:0}deg)`},{transform:'rotate(84deg)'}],{duration:850,easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'});
+      if(q('.ring')) setTimeout(()=>q('.ring')&&q('.ring').setAttribute('opacity','1'),300); }
+    await wait(1000); if(!ok()) return false;
+    // job done: they turn around and leave
+    w.classList.remove('still'); w.querySelector('.wf').style.transform=`scaleX(${-dir})`;
+    const out=w.animate([{transform:`translateX(${xw}px)`},{transform:`translateX(${x0}px)`}],{duration:1500,easing:'ease-in',fill:'forwards'}); walk.cancel();
+    await out.finished.catch(()=>{}); if(!ok()) return false; }
+  w.remove();
+  // the monkey comes back to what's left
+  sfxSwish(dir); leavesAlign();
+  const back=monkey.animate([{transform:`translate(${-dir*W*.8}px,0)`},{transform:`translate(${-dir*W*.4}px,-24px)`},{transform:'translate(0,0)'}],{duration:1200,easing:'ease-out',fill:'forwards'});
+  await back.finished.catch(()=>{}); if(!ok()) return false;
+  back.cancel(); monkey.getAnimations().forEach(x=>x.cancel()); monkey.classList.remove('running','scared'); bubble.classList.remove('scared'); leavesDown();
+  setTimeout(()=>made.forEach(el=>{ if(el.animate){ el.animate([{opacity:1},{opacity:0}],{duration:800,fill:'forwards'}).finished.then(()=>el.remove()).catch(()=>el.remove()); } else el.remove(); }),1800);
+  return true; }
+
 async function chase(id){
   if(currentId!==id) return;
   const tok=++chaseToken, ok=()=>tok===chaseToken&&currentId===id;
@@ -3068,25 +3259,28 @@ async function chase(id){
     escapeReaction(dir>0, dir);   // second escape: visual only (the phew sigh plays)
     return true;
   }
-  addRow('Biggest predator',`${c.predE} ${c.pred}`);
+  if(c.pred) addRow('Biggest predator',`${c.predE} ${c.pred}`); else addRow('Natural predators',c.predNone||'Not well documented by scientists');
+  if(c.threat) addRow('Habitat loss',`${c.threat.e} ${c.threat.t}`);
   const birdPasses=[[1,c.pred],[2,c.pred2]].filter(([n,pn])=>pn&&PLOOK[pn]&&PLOOK[pn].kind==='bird').map(x=>x[0]);
   const fruitPass=((FRUITFOOD.includes(c.food)||String(c.food).startsWith('⟦'))&&birdPasses.length&&Math.random()<.4)?birdPasses[Math.floor(Math.random()*birdPasses.length)]:0;
   const snakePasses=[[1,c.pred],[2,c.pred2]].filter(([n,pn])=>pn&&PLOOK[pn]&&PLOOK[pn].kind==='snake').map(x=>x[0]);
   const sapPass=(c.food==='🍯'&&snakePasses.length&&Math.random()<.35)?snakePasses[Math.floor(Math.random()*snakePasses.length)]:0;
-  if(!await pass(1,c.pred,fruitPass===1?'fruit':sapPass===1?'sap':null)) return;
-  await wait(3000); if(!ok()) return;
+  if(c.pred){ if(!await pass(1,c.pred,fruitPass===1?'fruit':sapPass===1?'sap':null)) return;
+  await wait(3000); if(!ok()) return; }
+  if(c.threat){ if(!await habitatPass(c.pred?-1:1,c.threat,W,mb,ok)) return; await wait(1600); if(!ok()) return; }
   if(c.pred2){
-    addRow('Also hunted by',`${c.pred2E} ${c.pred2}`);
+    addRow(c.pred?'Also hunted by':'Watch out for',`${c.pred2E} ${c.pred2}`);
     const trick=fruitPass===2?'fruit':sapPass===2?'sap':(LIVEFOOD.includes(c.food) && !!(PLOOK[c.pred2]&&PLOOK[c.pred2].cat) && Math.random()<.4)?'bug':null;
-    if(!await pass(-1,c.pred2,trick)) return;
+    if(!await pass(c.pred||c.threat?-1:1,c.pred2,trick)) return;
   }
+  if(!c.pred2&&(!c.pred||c.threat)){ await wait(c.threat?100:1500); if(!ok()) return; } else {
   await wait(1100); if(!ok()) return;   // let the escape reaction finish before the phew
   stage.querySelectorAll('.react').forEach(e=>e.remove());
   sfxPhew(); const ph=document.createElement('div'); ph.className='phew'; ph.innerHTML=pickPhew(currentId); ph.style.bottom=(mb+monkey.offsetHeight-30)+'px'; stage.appendChild(ph);
   { const over=ph.offsetLeft+ph.offsetWidth-(stage.clientWidth-8); if(over>0) ph.style.marginLeft=(40-over)+'px'; }   // keep long words on screen
   await wait(ph.querySelector('.phewg')?2200:1500); ph.style.transition='opacity .25s'; ph.style.opacity='0';
   await wait(250); ph.remove(); if(!ok()) return;
-  await wait(150); if(!ok()) return;
+  await wait(150); if(!ok()) return; }
   // two babies pop up with the other snacks
   const small=!!c.look.tiny, mw=monkey.offsetWidth, bw=isPhone()?(small?67:94):Math.round((small?91:127)*Math.min(1,mw/210));   // babies scale with the parent on short screens
   const hang = c.sp>0 && (c.look.tailType||'curl')==='curl';
@@ -5279,6 +5473,570 @@ Object.assign(PEMO,{'Large-spotted genet':'🐾','African palm civet':'🐾',"Ve
 Object.assign(VGAIN,{'African palm civet':1.82,'Large-spotted genet':1.82});   // as loud as the other small cats' calls
 Object.assign(PVOICE,{'Large-spotted genet':['cat',0],'African palm civet':['cat',0],"Verreaux's eagle-owl":['hoot'],'Philippine eagle-owl':['hoot'],'Sulawesi masked owl':['hoot']});
 })();
+
+/* ================= VERIFIED DATA (fact-check audit, Nov 2026) =================
+   Sources: New England Primate Conservancy species profiles (the in-game links), Animal Diversity Web (Univ. of Michigan),
+   plus a few university/government sources noted in the audit report. Only items those sources name are used here:
+   foods and predators are the ones documented for each species, with no regional guesses. */
+const VPRED={}, VFOOD={};
+const PRED_IN={   // predators that only live in part of a primate's range
+ 'Chimpanzee':['senegal','guineabissau','guinea','sierraleone','liberia','ivorycoast','ghana','nigeria','cameroon','eqguinea','gabon','congo','car','drc','angola','southsudan','uganda','rwanda','burundi','tanzania','mali'],
+ 'Sunda clouded leopard':['indonesia','malaysia','brunei'],
+ 'Clouded leopard':['india','nepal','bhutan','bangladesh','myanmar','thailand','laos','cambodia','vietnam','china','malaysia'],
+ 'Tiger':['india','nepal','bhutan','bangladesh','myanmar','thailand','malaysia','indonesia','china'],
+ 'Lion':['senegal','burkinafaso','niger','nigeria','chad','car','cameroon','ethiopia','southsudan','sudan','kenya','uganda','tanzania','zambia','zimbabwe','malawi','mozambique','botswana','namibia','southafrica','angola','drc','benin'],
+ 'Cheetah':['kenya','tanzania','ethiopia','sudan','southsudan','uganda','zambia','zimbabwe','botswana','namibia','southafrica','mozambique','malawi','angola','chad','niger','benin'],
+ 'Wild dog':['kenya','tanzania','zambia','zimbabwe','botswana','namibia','southafrica','mozambique','malawi','angola','ethiopia','southsudan','senegal','uganda','benin','niger','burkinafaso','chad'],
+ 'Snow leopard':['nepal','bhutan','india','pakistan','afghanistan','china','mongolia'],
+ 'Nile crocodile':null
+};
+const PRED_OUT={   // where the IUCN lists a predator as extinct or possibly extinct
+ 'Leopard':['mauritania','morocco','algeria','togo','gambia','lesotho','laos','vietnam','singapore','southkorea','northkorea'],
+ 'Dhole':['pakistan'],'Spotted hyena':['mauritania']};
+function V(sp,o){ if(!SPECIES[sp]) return; const S=SPECIES[sp];
+  if(o.food){ VFOOD[sp]=o.food.split('|').map(s=>{ const i=s.indexOf(' '); return [s.slice(0,i),s.slice(i+1)]; }); }
+  if(o.pred) VPRED[sp]=o.pred;
+  ['size','st','babyNote','fact'].forEach(k=>{ if(o[k]!==undefined) S[k]=o[k]; });
+  if(o.look) S.look=Object.assign({},S.look,o.look);
+  if(o.baby) S.baby=Object.assign({},S.baby||{},o.baby);
+  if(o.fact2!==undefined) FACT_ANY[sp]=o.fact2;
+  if(o.range) RANGES[sp]=o.range;
+  const F=FAMILY[sp]; if(F){ if(o.t) F.t=o.t; if(o.dim) F.dimTxt=o.dim; if(o.type) F.type=o.type; if(o.m) F.m=o.m; }
+  // the country entry for a species' home country carries the same text
+  Object.values(C).forEach(c=>{ if(c.sci===sp){ ['size','st','babyNote'].forEach(k=>{ if(o[k]!==undefined) c[k]=o[k]; }); c.look=S.look; c.baby=S.baby; } });
+  if(o.cfact) Object.entries(o.cfact).forEach(([id,t])=>{ if(C[id]) C[id].fact=t; });
+}
+// ---------- Americas ----------
+V('Alouatta pigra',{size:'about 12–17 lb',food:'🍃 Leaves|🍈 Ripe fruit|🌸 Flowers',pred:[],
+ babyNote:'Babies are born brown and grow a black coat as they mature.',
+ t:'Groups average about 6, usually one adult male with a few females and their young. Young males leave home when they grow up; other females sometimes help with babies.',
+ cfact:{belize:'Yucatán black howlers live in southeastern Mexico, northern Guatemala and all through Belize. Their loud howls help neighboring groups keep their distance.'}});
+V('Ateles geoffroyi',{food:'🍈 Ripe fruit|🍃 Young leaves|🌸 Flowers|🌰 Seeds|🦗 Insects',pred:['Jaguar','Puma'],babyNote:null,
+ t:'Spider monkeys live in big communities that split into small foraging parties during the day. A mom cares for her single baby for several years.',
+ cfact:{guatemala:'Spider monkeys swing through the treetops on long arms, using their tail like an extra hand. They have tiny or missing thumbs, which turns their hands into swinging hooks.',
+        elsalvador:'Geoffroy\'s spider monkeys are Endangered. In El Salvador they survive only in a few small patches of forest.'},
+ fact2:'Spider monkeys swing through the treetops using their long tails like a fifth hand. Their thumbs are tiny or missing, which turns their hands into swinging hooks.'});
+V('Cebus imitator',{size:'about 5–7 lb',food:'🍈 Ripe fruit|🦗 Insects|🐜 Ants|🦎 Lizards|🌰 Nuts|🌺 Flower nectar|🦀 Crabs',pred:['Jaguar','Bird of prey'],
+ t:'Troops average about 16 and can reach 40, with an alpha male. Related females stay together for life, and aunts help feed the young. Males move to other troops.',
+ cfact:{honduras:'Capuchins are clever foragers: they use sticks to pound open nuts and crabs, and roll in certain plants to coat their fur with oils that probably keep biting insects away.'}});
+V('Alouatta palliata',{size:'about 9–15 lb',food:'🍃 Leaves|🍈 Ripe fruit|🌸 Flowers|🍯 Tree gum',pred:['Jaguar','Puma','Ocelot','Boa constrictor'],
+ babyNote:'Babies are born silvery or golden-brown and match their parents by about 3 months.',
+ t:'Groups usually have 10–20 members, with several males and females. Babies ride on mom\'s back for their first year.',
+ cfact:{nicaragua:'Named for the golden "mantle" of long fur on its sides. Mantled howlers rest for most of the day, saving energy while they digest the leaves they eat.'},
+ fact2:'Named for the golden "mantle" of long fur on its sides. Mantled howlers rest for most of the day, saving energy while they digest the leaves they eat.'});
+V('Saimiri oerstedii',{size:'about 1.5–2 lb',st:'EN',food:'🍈 Ripe fruit|🦗 Insects|🌰 Seeds|🌸 Flowers|🥚 Bird eggs',pred:['Jaguar','Crested eagle','Collared forest falcon','Boa constrictor'],
+ cfact:{costarica:'Central American squirrel monkeys live only in Costa Rica and western Panama. Their troops are big: about 25 to 70 monkeys.'},
+ t:'Big troops of about 25–70. Here the young females move to new troops, while males stay home. Moms carry their babies on their backs.',
+ dim:'Males are a little bigger, and they put on weight before the mating season.'});
+V('Saguinus geoffroyi',{size:'about 1 lb',food:'🍈 Cecropia fruit|🦗 Insects|🌸 Flowers|🌺 Flower nectar|🍯 Tree gum|🍯 Tree sap',pred:[],
+ t:'Groups of about 3–5, usually with one breeding female and one or more adult males. After the first few weeks, the males take on more of the baby care.',
+ dim:'Females are a little bigger than males.',babyNote:'Babies are born with black fur.',
+ cfact:{panama:'Geoffroy\'s tamarin is the only tamarin in Central America. It lives in Panama and just into northwestern Colombia, and its favorite foods are the fruits and flowers of cecropia trees.'},
+ fact2:'Geoffroy\'s tamarin is the only tamarin in Central America, and its range reaches just into northwestern Colombia. Its favorite foods are cecropia fruits and flowers.'});
+V('Leontopithecus rosalia',{size:'about 1–1.8 lb',food:'🍈 Ripe fruit|🌸 Flowers|🌺 Flower nectar|🍯 Tree gum|🦗 Insects|🕷️ Spiders|🐸 Small frogs|🦎 Small lizards|🐌 Snails|🥚 Bird eggs',pred:[],
+ t:'Groups average about 8. Usually only one female has babies, almost always twins, and dads and other group members do lots of the carrying.',
+ cfact:{brazil:'In the 1960s fewer than 200 golden lion tamarins were left in the wild. Decades of conservation in Brazil\'s Atlantic Forest brought them back to a few thousand.'}});
+V('Saguinus imperator',{food:'🍈 Ripe fruit|🍯 Tree sap|🍯 Tree gum|🌺 Flower nectar|🌸 Flowers|🍄 Mushrooms|🦗 Insects|🕷️ Spiders',pred:['Wild cat','Bird of prey','Snake'],
+ t:'Groups average about 8. The oldest female leads and usually has twins, and all the males help carry the babies.'});
+V('Saguinus oedipus',{food:'🍈 Ripe fruit|🦗 Insects|🌺 Flower nectar|🦎 Lizards|🥚 Eggs|🍯 Tree sap',pred:[],
+ t:'Groups of about 2–10. Only the dominant pair has babies, usually twins. Dad carries them on his back, and the whole group helps out.',
+ cfact:{colombia:'Found only in a small part of northwest Colombia. Its wild white crest makes it look permanently surprised, and fewer than 7,400 are left in the wild.'}});
+V('Saimiri boliviensis',{food:'🍈 Ripe fruit|🦗 Insects|🌰 Seeds',pred:['Harpy eagle','Crested eagle','Black hawk-eagle','Boa constrictor','Green anaconda','Jaguar','Ocelot'],
+ t:'Troops of about 45–75. Females are in charge and help each other with babies, while males are kept toward the edges.'});
+V('Cebuella pygmaea',{size:'about 3–5 oz',food:'🍯 Tree gum|🍯 Tree sap|🦗 Insects|🍈 Ripe fruit|🌸 Flowers',pred:['Snake','Hawk','Eagle'],range:['ecuador','peru','colombia','brazil'],
+ t:'Families of about 3–7. Only one pair has babies, usually twins, and dad and the rest of the family help carry them.',
+ cfact:{ecuador:'The pygmy marmoset is the smallest monkey in the Americas. It drills little holes in tree bark with its teeth, then comes back to lick up the sap and gum.'}});
+V('Alouatta seniculus',{size:'about 14–17 lb',food:'🍃 Leaves|🍈 Ripe fruit|🌸 Flowers|🌰 Seeds',pred:[],
+ t:'Troops of about 5–9, usually with one dominant male and a few females. At dawn the males lead a roaring chorus to claim their patch of forest.',
+ cfact:{venezuela:'Howler monkeys have a huge, hollow voice box that works like an amplifier. Red howlers\' calls can be heard about 2 km (1.3 miles) away.'}});
+V('Saguinus midas',{size:'about 14–19 oz',food:'🍈 Ripe fruit|🦗 Insects|🍯 Tree gum|🌺 Flower nectar|🕷️ Spiders|🥚 Bird eggs',pred:['Wild cat','Bird of prey','Snake'],
+ t:'Groups of about 2–6. Usually one female has babies, often twins, and all the grown-ups help care for them.'});
+V('Pithecia pithecia',{size:'about 4–5 lb',food:'🌰 Seeds|🍈 Fruit|🍃 Young leaves|🌸 Flowers|🦗 Insects',pred:['Boa constrictor','Tayra','Jaguar','Green anaconda','Ocelot','Harpy eagle'],
+ t:'Small families of about 2–4: a pair and their young. Young males slowly change color over about 3½ to 4 years until they get the white face.',
+ cfact:{suriname:'Only grown-up males have the bright white face. Females are grayish-brown with pale stripes running from the eyes to the nose.'}});
+V('Ateles paniscus',{size:'about 15–20 lb',food:'🍈 Ripe fruit|🟤 Wild figs|🍃 Young leaves|🌸 Flowers|🐜 Termites|🐛 Caterpillars',pred:['Jaguar'],
+ t:'Spider monkeys live in big communities that split into small foraging parties during the day. A mom cares for her single baby for several years.',
+ babyNote:'Babies are born with dark faces that turn pink or red as they grow.'});
+V('Aotus azarae',{size:'about 1.5–2.5 lb',food:'🍈 Fruit|🍃 Leaves|🦗 Insects|🌸 Flowers',pred:[],
+ cfact:{paraguay:'Azara\'s night monkeys pair up for life. Dad starts carrying the baby in its second week and carries it most of the time until it is about 4–5 months old.'},
+ t:'Night monkeys live in pairs with their young. Dad carries the baby almost all the time and hands it to Mom mainly to nurse.'});
+V('Alouatta caraya',{food:'🍃 Leaves|🍈 Fruit|🌸 Flowers',pred:[],
+ babyNote:'Babies are born golden. Young males later turn black.',dim:'Males are black and bigger; females are yellowish-brown.',
+ cfact:{argentina:'Adult males are black and females are yellowish-brown, so a couple looks like two different species. In Argentina they live only in the far north.'},
+ fact2:'Adult males are black and females are yellowish-brown, so a couple looks like two different species.'});
+// ---------- Africa: monkeys ----------
+V('Macaca sylvanus',{size:'about 11–26 lb',food:'🌰 Seeds|🍒 Berries|🍈 Fruit|🍄 Mushrooms|🦗 Insects|🦎 Lizards',pred:['Leopard','Golden eagle'],
+ t:'Troops average about 24, with several males and females. Males often care for babies, grooming and playing with them, even when they aren\'t the father.',
+ babyNote:null,
+ cfact:{morocco:'Barbary macaques are the only wild primates (besides people) in Africa north of the Sahara. They live in cedar, oak and fir forests of the Atlas Mountains, and males spend lots of time caring for babies.',
+        algeria:'Barbary macaques are the only macaques living outside Asia. Their mountain forests get cold, snowy winters, and they have only a tiny stub of a tail.'}});
+V('Erythrocebus patas',{food:'🌾 Grasses|🌰 Seeds|🍈 Fruit|🍯 Acacia gum|🐜 Ants|🐜 Termites|🦗 Grasshoppers',pred:['Leopard','Lion','Spotted hyena','Jackal','Martial eagle','Python'],
+ t:'Usually one adult male with a group of females and their young. Females stay in the group they were born in, and males leave when they grow up.',
+ cfact:{mauritania:'Patas monkeys are among the fastest of all primates. With long, slim legs like a greyhound\'s, they can sprint at about 34 mph (55 km/h) to escape predators.',
+        chad:'Patas monkeys live in dry grasslands and open woodlands south of the Sahara and spend most of their time on the ground. They can run at about 34 mph (55 km/h).'}});
+V('Papio papio',{food:'🍈 Fruit|🌰 Seeds|🍃 Young leaves|🌸 Flowers|🌱 Roots|🦗 Insects|🦀 Little crabs|🍄 Mushrooms',pred:['African crowned eagle'],
+ babyNote:null,dim:'Males are bigger, with a thick cape of hair around the neck and shoulders.',
+ cfact:{mali:'Guinea baboons live in a layered society: small families join into parties and gangs that can number in the hundreds. Males are unusually tolerant and friendly with each other.'}});
+V('Chlorocebus sabaeus',{size:'about 9–13 lb',food:'🍈 Fruit|🍃 Leaves|🌰 Seeds|🍯 Tree gum|🦗 Insects|🥚 Eggs|🦎 Lizards|🦀 Fiddler crabs',pred:['Chimpanzee','Leopard','Python','Caracal','Eagle'],
+ t:'Troops with several males and females, from small groups to well over 100. Females stay with their family for life, and males move away.',
+ dim:'Males are bigger; adult males have a pale blue scrotum.',babyNote:null,
+ cfact:{senegal:'Several centuries ago, ships carrying enslaved people from West Africa also carried green monkeys to Caribbean islands like Barbados and St. Kitts. Their descendants still live there today.'}});
+V('Piliocolobus badius',{size:'about 15–27 lb',food:'🍃 Young leaves|🍃 Mature leaves|🌰 Seeds|🍈 Unripe fruit|🌸 Flowers',pred:['Chimpanzee','Leopard','African crowned eagle'],
+ t:'Groups of about 20–90 with several males and many females. Here the females, not the males, move to new groups when they grow up.',
+ cfact:{gambia:'Red colobus monkeys have a stomach with several chambers, like a cow\'s, to help digest tough leaves. In the Gambia, scientists have studied them in Abuko Nature Reserve.'},
+ fact2:'Red colobus monkeys have a stomach with several chambers, like a cow\'s, to help digest tough leaves. They avoid ripe fruit, which can upset that kind of stomach.'});
+V('Cercopithecus campbelli',{size:'about 6–10 lb',food:'🍈 Fruit|🦗 Insects|🐸 Small frogs|🦎 Lizards|🍃 Leaves',pred:['African crowned eagle','Leopard','Chimpanzee'],
+ range:['gambia','guinea','guineabissau','liberia','senegal','sierraleone','ivorycoast'],
+ t:'Usually one adult male with several females and their young, in groups of about 2 to more than 30. Young males leave when they grow up.'});
+V('Colobus polykomos',{food:'🍃 Leaves|🌸 Flowers|🍈 Fruit|🌰 Seeds',pred:['Leopard','African crowned eagle','African rock python'],
+ babyNote:'Babies are born pure white! Their fur starts darkening at about a month old.',
+ t:'Groups usually have 1–3 adult males and several females. Other females help look after the babies.',
+ cfact:{guinea:'Colobus monkeys have only a tiny stub of a thumb, so their long fingers work like hooks for swinging through branches. The name comes from a Greek word meaning "cut short."'}});
+V('Cercopithecus diana',{size:'about 9–15 lb',food:'🍈 Fruit|🦗 Insects|🌸 Flowers|🍃 Leaves',pred:['African crowned eagle','Leopard','Chimpanzee'],
+ t:'Troops of up to about 20: one adult male with several females and their young. Females stay together for life, and the male\'s loud calls warn off rival troops.',
+ cfact:{sierraleone:'Diana monkeys have different alarm calls for different predators, such as leopards and eagles. Tiwai Island in Sierra Leone is one of the places scientists study them.'}});
+V('Cercocebus atys',{size:'about 11–31 lb',food:'🌰 Hard nuts|🌰 Seeds|🍈 Fruit|🍃 Leaves|🍄 Mushrooms|🦗 Insects|🦀 Crabs',pred:['African crowned eagle','Chimpanzee','Leopard','Gaboon viper'],
+ t:'Big troops of about 30–120 with several males, foraging together on the forest floor. Females stay in the group where they were born.'});
+V('Procolobus verus',{size:'about 6–15 lb',food:'🍃 Young leaves|🌸 Flowers|🌰 Unripe seeds',pred:['Chimpanzee','Leopard','African crowned eagle'],
+ dim:'Males are a little bigger than females.',
+ t:'Small groups of about 5–20, often traveling right alongside a group of Diana monkeys.',
+ cfact:{ivorycoast:'The olive colobus is the smallest leaf-eating monkey. Moms carry newborns in their mouths for the first few weeks, which no other Afro-Eurasian monkey is known to do.'},
+ fact2:'The olive colobus is the smallest leaf-eating monkey. Moms carry newborns in their mouths for the first few weeks, which no other Afro-Eurasian monkey is known to do.'});
+V('Cercopithecus roloway',{size:'about 5–11 lb',food:'🍈 Ripe fruit|🦗 Insects|🌰 Seeds|🍃 Young leaves',pred:['Bird of prey','Leopard'],
+ t:'Groups of about 15–20, usually one adult male with several females and their young. The male gives loud croaking calls to warn of danger and mark the territory.',
+ cfact:{ghana:'Fewer than 2,000 roloway monkeys are left, in a few forests in Ghana and Ivory Coast. It has a long white beard and a white stripe across each thigh.'}});
+V('Cercopithecus mona',{food:'🍈 Fruit|🌰 Seeds|🌺 Flower nectar|🌸 Flowers|🦗 Insects',pred:['Python'],
+ t:'Groups average about 12. Females stay in the group they were born in, and the adult male\'s loud "boom" calls guard the territory.',
+ cfact:{togo:'Mona monkeys can stuff food into stretchy cheek pouches to carry it. In the Niger Delta they are the most common monkey in the mangrove forests.'}});
+V('Cercopithecus erythrogaster',{size:'about 5–10 lb',food:'🍈 Fruit|🍈 Unripe fruit|🦗 Insects|🍃 Leaves',pred:[],
+ t:'Groups of about 5–10 today, usually one adult male with several females and their young.',
+ cfact:{benin:'Red-bellied monkeys live only in southwest Nigeria, southern Benin and Togo, where forest fragments have left them scattered and rare.'},
+ fact2:'Red-bellied monkeys live only in southwest Nigeria, southern Benin and Togo, where forest fragments have left them scattered and rare.'});
+V('Mandrillus leucophaeus',{size:'about 26–71 lb',food:'🍈 Fruit|🟤 Wild figs|🍃 Leaves|🌰 Seeds|🍄 Mushrooms|🐜 Ants',pred:['Leopard','African crowned eagle','African rock python'],
+ t:'Troops of about 15–75 with several males. Sometimes troops join into "super groups" of more than 100.',
+ dim:'Males are more than twice as heavy, with a red lower lip and chin.'});
+V('Chlorocebus tantalus',{size:'about 7–10 lb',food:'🍈 Ripe fruit|🍃 Leaves|🌸 Flowers|🌰 Seeds|🍯 Tree gum|🦗 Insects|🥚 Eggs|🦎 Chameleons',pred:['Leopard','Serval','Spotted hyena','Jackal','Wild dog','Snake','Bird of prey'],
+ range:['benin','burkinafaso','cameroon','car','chad','drc','ghana','niger','nigeria','southsudan','sudan','togo','uganda','kenya','rwanda'],
+ cfact:{burkinafaso:'Tantalus monkeys are savanna monkeys, close cousins of vervets. They search for food on the ground by day and climb into tall trees to sleep at night.'},
+ t:'Troops of up to about 30 with several males and females. Females stay with their family for life, and both young and adult females carry and groom other moms\' babies.',
+ dim:'Males are bigger; adult males have a bright blue scrotum.',babyNote:null});
+V('Papio anubis',{size:'about 32–53 lb',food:'🌾 Grasses|🌱 Roots|🍈 Fruit|🌸 Flowers|🌰 Seeds|🦗 Insects|🥚 Eggs|🦎 Lizards',pred:['Lion','Leopard','Serval','Wild dog','Spotted hyena','Chimpanzee','Nile crocodile'],
+ babyNote:'Baby baboons are born black with pink faces. It takes about a year to change to the olive-gray adult colors.'});
+V('Chlorocebus aethiops',{size:'about 3–17 lb',food:'🌾 Grasses|🌱 Roots|🌸 Flowers|🍈 Fruit|🌰 Seeds|🦗 Insects|🍯 Acacia gum',pred:['Leopard','Lion','Eagle'],
+ t:'Troops with several males and slightly more females. Females stay in the troop where they were born, and males leave when they grow up.',
+ babyNote:'Babies are born with black fur and pink faces, and turn olive-gray over 3–4 months.',dim:'Males are noticeably bigger than females.',
+ cfact:{sudan:'Grivets have a black face framed by white whiskers. They live in savannas and woodlands of northeastern Africa, usually close to rivers or other water.'}});
+V('Colobus guereza',{size:'about 17–30 lb',food:'🍃 Young leaves|🍈 Unripe fruit|🌸 Flowers|🌰 Seeds|🌿 Leaf buds',pred:['African crowned eagle',"Verreaux's eagle",'Chimpanzee','Leopard'],
+ range:['cameroon','car','chad','drc','ethiopia','gabon','kenya','nigeria','congo','rwanda','southsudan','sudan','tanzania','uganda','eqguinea'],
+ babyNote:'Babies are born pure white and stay white for their first few weeks.',
+ t:'Groups of about 3–15, usually with one adult male. Other females love to hold and carry the white babies.'});
+V('Theropithecus gelada',{food:'🌾 Grass blades|🌾 Grass seeds|🌱 Roots|🌸 Flowers|🦗 Insects',pred:['Spotted hyena','Leopard','Serval','Jackal','Bird of prey'],
+ babyNote:'Babies are born with black fur and reddish faces.',baby:{face:'#d88a7a'},
+ cfact:{ethiopia:'Geladas get about 90% of their food from grass, and they live in herds of hundreds on Ethiopia\'s high mountain plateaus. The bright red patch of bare skin on their chest is most vivid on adult males.'}});
+V('Papio hamadryas',{size:'about 22–46 lb',food:'🌸 Acacia flowers|🌰 Acacia seeds|🍈 Acacia fruit|🦗 Insects|🦗 Locusts',pred:['Lion','Leopard','Spotted hyena','Jackal','Nile crocodile',"Verreaux's eagle"],
+ range:['djibouti','eritrea','ethiopia','somalia','sudan'],
+ cfact:{djibouti:'Hamadryas baboons live in dry, rocky country and sleep on steep cliffs for safety. Hundreds can gather on the same cliffs at night.'}});
+V('Papio cynocephalus',{size:'about 24–57 lb',food:'🍃 Leaves|🍯 Tree gum|🌰 Seeds|🌾 Grass|🍈 Fruit|🌸 Flowers|🐜 Termites|🐜 Ants',pred:['Lion','Cheetah','Leopard','Spotted hyena','Jackal','Python','Serval','Caracal'],
+ t:'Troops of about 30–80 with several males. Females stay with their family for life, and males and females can form long friendships.',babyNote:null,
+ fact2:'Yellow baboons are slim, long-legged baboons with yellow-brown fur. They live in troops of about 30 to 80 and eat many kinds of food, from grass and seeds to insects.',
+ cfact:{somalia:'Yellow baboons are slim, long-legged baboons with yellow-brown fur. They live in troops of about 30 to 80.',
+        mozambique:'Yellow baboons eat all kinds of foods: leaves, seeds, grasses, fruit, flowers, insects and even small animals.'}});
+V('Cercocebus galeritus',{size:'about 12–22 lb',food:'🍈 Wild date palm fruit|🟤 Wild figs|🌰 Seeds|🍃 Leaves|🌸 Flowers|🦗 Insects|🐌 Snails',pred:['African rock python','Nile crocodile','Leopard','African crowned eagle','Martial eagle'],
+ t:'Groups average about 27, with several males and females. Females keep lasting bonds with their mothers, and males later join other groups.',
+ cfact:{kenya:'This mangabey lives only in a few forest patches along a short stretch of Kenya\'s Tana River. About a quarter of its food comes from wild date palms.'}});
+V('Piliocolobus tephrosceles',{size:'about 16–23 lb',food:'🍃 Young leaves|🌸 Flowers|🌺 Flower nectar|🍈 Fruit',pred:['Chimpanzee','African crowned eagle','Leopard'],
+ t:'Large groups with several males. Males usually stay where they were born, and when the group is attacked, the males make noise and fight to protect it.',
+ babyNote:'Babies are born with completely black faces.',
+ cfact:{uganda:'In Uganda\'s Kibale National Park, ashy red colobus live in big groups of about 70. When attacked, the group huddles together while the males fight back.'},
+ fact2:'Ashy red colobus live in big groups. When attacked, the group huddles together while the males make noise and fight back.'});
+V('Cercopithecus kandti',{food:'🎋 Bamboo shoots|🍃 Young bamboo leaves|🍈 Fruit|🌸 Flowers|🦗 Insects',pred:[],
+ t:'Groups of up to about 30, usually with one adult male.',
+ cfact:{rwanda:'Golden monkeys live in the Virunga volcanoes, sharing their bamboo forests with mountain gorillas. There, young bamboo leaves and shoots make up most of their food.'}});
+V('Allochrocebus lhoesti',{food:'🍈 Fruit|🍄 Mushrooms|🌿 Herbs|🍃 Young leaves|🌸 Flowers|🦗 Insects',pred:['Leopard','African crowned eagle','Chimpanzee'],
+ t:'Usually one adult male with about 10–17 related females and their young. Females stay together for life, while young males leave.',
+ babyNote:'Babies are a little lighter than adults and darken over their first 2–3 months.',
+ cfact:{burundi:'L\'Hoest\'s monkeys have a white chinstrap of fur below a dark face, and they spend much of their time on the ground.'}});
+V('Rungwecebus kipunji',{food:'🍃 Leaves|🌲 Bark|🍈 Fruit|🌸 Flowers|🌰 Seeds|🦗 Insects|🍄 Mushrooms|🌿 Lichens',pred:['Leopard','African crowned eagle'],
+ t:'Groups of about 12–36 with several males and females.',
+ cfact:{tanzania:'Scientists first spotted the kipunji in 2003, and DNA showed it belonged to a brand-new genus, the first new monkey genus named since 1923. Its loud call sounds like a "honk-bark."'}});
+V('Allochrocebus preussi',{size:'about 22 lb',food:'🍈 Fruit|🌿 Shoots|🍃 Young leaves|🌸 Flowers|🦗 Insects',pred:[],
+ t:'Groups of about 9–12, usually one adult male with several females and their young. The male gives a loud "boom" call to keep in touch.',
+ cfact:{cameroon:'Preuss\'s monkeys live in cool mountain forests of Cameroon, Nigeria and Bioko Island. They have a silvery-white collar, like their cousin L\'Hoest\'s monkey, and spend much time on the ground.'}});
+V('Colobus satanas',{size:'about 10–33 lb',food:'🌰 Seeds|🍃 Leaves|🌿 Leaf buds|🍈 Unripe fruit',pred:['Leopard','African crowned eagle'],
+ babyNote:'Babies are born with brown fur that later turns black.',
+ t:'Groups average about 15, with several males.',
+ cfact:{eqguinea:'The black colobus is almost entirely black. Unlike most colobus monkeys, it eats lots of seeds: in some months, seeds are more than half of its food.'}});
+V('Mandrillus sphinx',{size:'about 27–119 lb',food:'🟤 Wild figs|🍈 Fruit|🌰 Seeds|🦗 Insects|🦎 Lizards|🌱 Roots|🌰 Nuts',pred:['Leopard','African rock python'],
+ t:'Groups of about 40 can join into troops of hundreds, sometimes 600–800. Adult males often forage alone or in small groups.',
+ dim:'Males are about three times heavier, with much brighter colors. The top male is the most colorful.',
+ babyNote:null,
+ cfact:{gabon:'Mandrills are the largest monkeys in the world, and troops of 600 or more have been seen. A male\'s red-and-blue face is brightest when he\'s the boss.'}});
+V('Cercopithecus neglectus',{size:'about 8–17 lb',food:'🍈 Ripe fruit|🌰 Seeds|🌿 Herbs|🍄 Mushrooms|🐞 Beetles|🐜 Termites|🌸 Flowers',pred:['Eagle','Python','Leopard'],
+ babyNote:'Babies are golden with pink faces; their markings come in later.',
+ t:'Small groups of about 4–10, usually one male with several females, that stay in a small home area near rivers or swamps.',
+ cfact:{congo:'When danger appears, De Brazza\'s monkeys freeze and hide, sometimes staying still for hours, instead of running away. Their white beard and orange brow make them look like little professors.'}});
+V('Cercocebus agilis',{food:'🍈 Fruit|🌰 Seeds|🌾 Grasses|🍄 Mushrooms|🦗 Insects|🥚 Bird eggs',pred:['Leopard','African rock python','African crowned eagle'],
+ t:'Groups of about 7–20, led by one adult male.',
+ cfact:{car:'Agile mangabeys live in seasonally flooded and riverside forests. Their loud "whoop-gobble" call can be heard about 1 km away.'},
+ fact2:'Agile mangabeys live in seasonally flooded and riverside forests. Their loud "whoop-gobble" call can be heard about 1 km away.'});
+V('Cercopithecus lomamiensis',{food:'🍈 Fruit|🦗 Insects|🍃 Leaves|🌸 Flowers',pred:['African crowned eagle','Leopard'],
+ babyNote:'Babies have mostly blond fur.',
+ t:'Groups are often small, 5 or fewer and mostly females, though groups of up to 38 have been seen. Females stay in the group where they were born.',
+ cfact:{drc:'Scientists first saw a lesula in 2007, tied up as a pet in a village, and confirmed it as a new species in 2012. Its white-rimmed eyes look strikingly human.'}});
+V('Colobus angolensis',{food:'🍃 Leaves|🌿 Leaf buds|🍈 Unripe fruit|🌸 Flowers',pred:['Leopard','Eagle'],
+ babyNote:'Babies are born with pink faces and pure white fur, turning black and white over about 3 months.',
+ t:'Usually a dominant male with about 6 females and their young, but in Rwanda\'s Nyungwe Forest troops of more than 300 have been seen.',
+ cfact:{angola:'The Angolan colobus has a long white mantle of fur framing its face and running down its shoulders.'},
+ fact2:'The Angolan colobus has a long white mantle of fur framing its face. In Rwanda\'s Nyungwe Forest, troops of more than 300 have been seen.'});
+V('Papio kindae',{food:'🍈 Fruit|🌾 Grasses|🌱 Roots',pred:[],
+ babyNote:'Babies are born with white fur.',
+ t:'Troops of up to about 200. Females stay in their birth troop, and males often groom females and keep friendships with them for years.',
+ dim:'Males are bigger, but males and females look alike.',
+ cfact:{zambia:'Kinda baboons are smaller and slimmer than other baboons, with yellowish-brown fur and pink skin around their golden eyes. They live in the woodlands of Zambia, Angola, Tanzania and DR Congo.'}});
+V('Cercopithecus mitis',{food:'🍈 Fruit|🍃 Young leaves|🌸 Flowers|🦗 Insects|🦎 Lizards|🍯 Tree gum',pred:['African crowned eagle','Chimpanzee'],
+ t:'Groups of about 4–65, usually one adult male with several females and their young. The male gives a loud "boom" when rival groups or predators appear.',
+ cfact:{malawi:'Blue monkeys aren\'t really blue! Their fur is mostly black with a slight blue sheen in the light.'}});
+V('Cercopithecus albogularis',{food:'🍈 Fruit|🌸 Flowers|🍃 Leaves|🦗 Insects',pred:['African crowned eagle',"Verreaux's eagle"],
+ t:'Usually one adult male with several females and their young. The resident male\'s booming call helps keep predators and intruders away.',
+ fact2:'Samango monkeys are forest monkeys with a white throat. The resident male gives a loud booming call that helps keep predators and rival monkeys away.',
+ cfact:{zimbabwe:'Samango monkeys are forest monkeys with a white throat. The resident male gives a loud booming call that helps keep predators and rival monkeys away.'},
+ dim:'Males are bigger, with longer canine teeth.'});
+V('Chlorocebus pygerythrus',{food:'🍈 Fruit|🍃 Leaves|🌸 Flowers|🌰 Seeds|🦗 Grasshoppers|🐞 Beetles|🐛 Caterpillars|🥚 Eggs',pred:['Leopard','Eagle','Python'],
+ t:'Troops of about 10–50 with several males and females. Females stay in their birth group, and other females help groom and carry babies.',
+ dim:'Males are bigger; adult males have a bright blue scrotum.',babyNote:null,
+ cfact:{botswana:'Vervets make different alarm calls for leopards, eagles and snakes, so the troop knows whether to climb into trees or scan the ground.',
+        eswatini:'Vervets live in troops of about 10–50. Females stay with their families for life, while males move to new troops when they grow up.'}});
+V('Papio ursinus',{size:'about 33–88 lb',food:'🍃 Leaves|🍈 Fruit|🍄 Mushrooms|🦗 Insects|🥚 Eggs|🌱 Roots|🌲 Bark|🌰 Acorns',pred:['Leopard','Lion','Cheetah','African rock python'],
+ t:'Troops of about 15–200, with several males and females. Females stay in their birth troop for life. They sleep in trees or on high rocky places.',
+ babyNote:'Babies are born with black fur and pink skin, and look like adults by about one year.',
+ fact2:'Chacma baboons are one of the largest monkeys. They live in troops of about 15 to 200 and sleep in trees or high on rocky cliffs.',
+ cfact:{namibia:'Chacma baboons live in very dry places, from woodland to near-desert. In drought-prone areas, some get much of their water from moist plants.',
+        southafrica:'Chacma baboons are one of the largest monkeys. Some troops on the coast even eat marine plants!',
+        lesotho:'Chacma baboons are one of the largest monkeys, with males weighing up to about 88 lb. They need water every day, so they stay near rivers and springs.'}});
+// ---------- Asia ----------
+V('Macaca mulatta',{size:'about 9–22 lb',food:'🍈 Fruit|🌰 Seeds|🍃 Leaves|🌲 Bark|🌾 Grasses|🌱 Roots|🍄 Mushrooms|🦗 Insects',pred:['Eagle','Hawk','Snake'],
+ babyNote:'Babies are born with less fur than adults, so more of their pink skin shows.',
+ t:'Troops average about 32 and can reach 250, with several males and many related females. Daughters stay with their moms for life and inherit their rank.',
+ cfact:{nepal:'At Swayambhunath, a hilltop temple in Kathmandu nicknamed the Monkey Temple, rhesus macaques live right alongside people.',afghanistan:'Rhesus macaques reach the far western edge of their range in eastern Afghanistan. They have the largest natural range of any primate besides humans, stretching all the way to China\'s east coast.'},
+ fact2:'Rhesus macaques have the largest natural range of any primate besides humans, from Afghanistan all the way to China\'s east coast, and from mountain forests to busy cities.'});
+V('Semnopithecus schistaceus',{food:'🍃 Leaves|🌿 Leaf buds|🌿 Shoots|🍈 Fruit|🌰 Seeds|🌰 Acorns|🎋 Bamboo|🌿 Lichens|🌱 Roots|🦗 Insects',
+ pred:['Snow leopard','Leopard','Wolf','Dhole','Golden jackal'],range:['nepal','india','bhutan','china'],babyNote:null,
+ t:'Groups of about 4–47, with one to four adult males and several females.',
+ fact2:'Nepal gray langurs live in Himalayan forests of Nepal, northern India, Bhutan and southwestern Tibet. Like other langurs, they have a stomach with several chambers that helps them digest tough leaves.'});
+V('Macaca silenus',{size:'about 4–22 lb',food:'🍈 Jackfruit|🍈 Fruit|🌰 Seeds|🍃 Young leaves|🌰 Nuts|🌺 Flower nectar|🍯 Tree gum|🍄 Mushrooms|🦗 Insects|🐛 Caterpillars|🕷️ Spiders|🐸 Tree frogs|🦎 Lizards',
+ pred:['Leopard','Dhole','Python','Indian black eagle','Mountain hawk-eagle'],
+ babyNote:'Babies are born with brown fur and pale pink skin. Their mane starts growing at about 2 months.',
+ look:{mane:'#b8ae98'},baby:{fur:'#5a3e2a',head:'#5a3e2a',belly:'#6a4e38',hand:'#4a3424',feet:'#4a3424',face:'#e8c4b4',mane:null,tuft:'#5a3e2a'},
+ m:[A('Male'),A('Mom'),A('Male'),A('Mom'),Y('Young',{}),Bb('Baby')],
+ t:'Troops of about 10–20, usually with one to three adult males and several females.',
+ cfact:{india:'Lion-tailed macaques live only in the rainforests of India\'s Western Ghats mountains. A grayish-tan mane frames their black face, and their tail ends in a tuft like a lion\'s.'}});
+V('Trachypithecus geei',{food:'🍃 Leaves|🍈 Fruit|🌸 Flowers|🌰 Seeds|🦗 Insects',pred:['Leopard','Hawk'],
+ babyNote:'Babies are born almost white and turn golden by about 9–15 months.',
+ t:'Groups of about 5–19, usually one adult male with several females and their young.',
+ cfact:{bhutan:'Golden langurs live only in Bhutan and a small part of India, and scientists only described them in the 1950s. About 60% of their food is leaves.'}});
+V('Trachypithecus phayrei',{food:'🍃 Leaves|🌿 Shoots|🎋 Bamboo shoots|🌸 Flowers|🌿 Leaf buds|🍈 Fruit|🌰 Seeds|🟤 Figs',pred:[],
+ babyNote:'Babies are born orange, and their adult colors start coming in at about 3 months.',baby:{fur:'#e8902a',head:'#e8902a',belly:'#f0a84a'},
+ t:'Groups with about 1–5 adult males and 3–12 females. Young females move to new groups, and males sometimes help with the babies.',
+ dim:'Males are a little bigger than females.',
+ cfact:{bangladesh:'Phayre\'s langurs have white rings around their eyes and mouth. Only a few hundred are left in Bangladesh, in small forests in the northeast like Satchari and Rema-Kalenga.'},
+ fact2:'Phayre\'s langurs have white rings around their eyes and mouth. They live in forests from Bangladesh and northeast India into Myanmar.'});
+V('Macaca sinica',{size:'about 5–19 lb',food:'🍈 Fruit|🍒 Berries|🟤 Figs|🍃 Young leaves|🌸 Flowers|🍈 Tamarind|🦗 Insects|🦎 Small reptiles',pred:['Leopard','Indian rock python'],
+ babyNote:'A toque baby clings to its mom for about its first 2 months.',
+ t:'Troops average about 20 and can reach 40, with several males and females. Females stay in the troop where they were born, spend lots of time grooming, and help with each other\'s babies.'});
+V('Rhinopithecus strykeri',{size:'about 20–37 lb',food:'🍃 Leaves|🌿 Lichens|🍈 Fruit|🌲 Bark|🌸 Flowers',pred:[],
+ babyNote:'Babies are born with white fur and pale blue faces, and turn black-brown by about 2 years old.',
+ baby:{fur:'#f0ece4',head:'#f0ece4',belly:'#f4f0ea',hand:'#d8d0c8',feet:'#d8d0c8',face:'#c8d8e8',goatee:null,topknot:'#f0ece4'},
+ m:[A('Male'),A('Mom'),A('Mom'),Y('Young',{}),Bb('Baby')],
+ t:'Families of one male and several females join into bigger troops that move between summer and winter forests.',
+ cfact:{myanmar:'Scientists only discovered this monkey in 2010, in the mountains of northern Myanmar. Local hunters say its upturned nose makes it sneeze when it rains. Only a few hundred are known.'}});
+V('Trachypithecus obscurus',{food:'🍃 Leaves|🌿 Shoots|🌰 Seeds|🌲 Bark|🍈 Unripe fruit|🟤 Figs|🦗 Insects',pred:['Bird of prey','Snake'],
+ babyNote:'Babies are born bright orange and lose the orange by about 6–10 months.',baby:{fur:'#e8902a',head:'#e8902a',belly:'#f0a84a'},
+ t:'Groups of about 5–20, usually one male with several females and their young.',
+ cfact:{thailand:'Dusky langurs look like they\'re wearing goggles: big white rings circle their eyes. Their babies are born bright orange and lose the orange by about 6–10 months.'}});
+V('Trachypithecus laotum',{size:'about 16–19 lb',food:'🍃 Young leaves|🍈 Unripe fruit|🌰 Seeds|🌸 Flowers',pred:['Tiger','Clouded leopard'],
+ babyNote:'Babies are born with golden fur and turn black as they grow.',baby:{fur:'#e0b040',head:'#e0b040',belly:'#e8c060',face:'#d8a888',cheeks:null,topknot:null},
+ look:{head:'#f0ece4',cheeks:'#f0ece4',brow:null,topknot:'#1d1a18',face:'#1d1a18'},
+ t:'Groups of about 3–15, usually one male with several females, sleeping together in small limestone caves.',dim:'Males are a little bigger, but both look alike.',
+ cfact:{laos:'Laotian langurs live only in Laos, climbing limestone cliffs and sleeping in small caves. They\'re black with a white head and a small black crest on top.'}});
+V('Pygathrix nigripes',{size:'about 13–24 lb',food:'🍃 Young leaves|🌰 Seeds|🌸 Flowers|🍈 Unripe fruit',pred:['Big cat','Bird of prey'],
+ babyNote:'Babies are born with grayish-blue faces.',baby:{face:'#8a98a8',goggles:null},look:{goggles:'#efe2bc'},
+ t:'Groups of about 4–50 with several males and females.',dim:'Males are bigger than females.',
+ cfact:{cambodia:'Black-shanked doucs are among the world\'s most colorful monkeys, with a dark blue face, cream eye rings and black legs. Cambodia\'s Mondulkiri province holds the largest population on Earth.'},
+ fact2:'Black-shanked doucs are among the world\'s most colorful monkeys, with a dark blue face, cream eye rings and black legs. They live only in southern Vietnam and eastern Cambodia.'});
+V('Pygathrix nemaeus',{food:'🍃 Young leaves|🍈 Fruit|🌸 Flowers|🌲 Bark|🌰 Seeds',pred:[],
+ babyNote:'Babies are born with a dark face and pale stripes under the eyes.',
+ t:'Small family units of about 6 join into groups of up to about 50.',dim:'Males are bigger, with white patches on the rump.',
+ cfact:{vietnam:'Red-shanked doucs look like they\'re wearing a costume: a golden face, white whiskers, red lower legs, black hands and white forearms like long gloves.'},
+ fact2:'Red-shanked doucs look like they\'re wearing a costume: a golden face, white whiskers, red lower legs, black hands and white forearms like long gloves.'});
+V('Rhinopithecus roxellana',{size:'about 27–43 lb',food:'🍈 Fruit|🌸 Flowers|🌿 Leaf buds|🌰 Seeds|🌲 Bark|🍃 Leaves|🌿 Lichens|🦗 Insects',
+ pred:['Leopard','Wolf','Dhole','Asiatic golden cat','Golden eagle','Goshawk'],
+ babyNote:'Babies are born lighter-colored than their parents and turn golden as they grow.',
+ t:'Families of one male and several females join into groups that often number more than 100.',
+ cfact:{china:'Golden snub-nosed monkeys live in snowy mountain forests of central China, with a bright blue face and a tiny upturned nose. Their groups often number more than 100.'}});
+V('Macaca cyclopis',{food:'🍈 Fruit|🍒 Berries|🌰 Seeds|🍃 Leaves|🌿 Shoots|🌸 Flowers|🌺 Flower nectar|🦗 Insects|🐛 Insect larvae',pred:['Bird of prey'],
+ babyNote:'Babies cling to their mom for most of their first year.',
+ t:'Troops average about 45, with several males and many females. Young males leave home when they grow up.',
+ cfact:{taiwan:'Besides people, Formosan rock macaques are Taiwan\'s only native primate. They eat many kinds of fruit, leaves, flowers and insects.'}});
+V('Macaca fuscata',{food:'🌿 Leaf buds|🍃 Leaves|🍈 Fruit|🌸 Flowers|🌰 Seeds|🌰 Nuts|🍄 Mushrooms|🌲 Bark|🦗 Insects|🕷️ Spiders|🥚 Bird eggs|🐌 Snails|🦀 Crabs',
+ pred:['Mountain hawk-eagle','Raccoon dog'],
+ t:'Troops of about 10 to more than 100, with a strict pecking order. Only some troops have learned to soak in hot springs.',
+ dim:'Males are bigger. In mating season, the faces of both males and females turn deep red.',
+ cfact:{japan:'Japanese macaques live farther north than any other monkey. In the snowy mountains of Jigokudani, some troops soak in hot springs to keep warm, and young monkeys have been seen making and playing with snowballs.'}});
+V('Nasalis larvatus',{food:'🍃 Young leaves|🍈 Unripe fruit|🌰 Seeds|🌸 Flowers|🦗 Insects',pred:['Crocodile','Sunda clouded leopard'],
+ babyNote:'Babies are born with a dark blue face and nearly black fur.',baby:{face:'#3a5a8a',fur:'#2a2420',head:'#2a2420',belly:'#3a3230'},
+ t:'Families of one male and several females, plus all-male groups. At night they sleep in trees along the riverbank.',
+ cfact:{malaysia:'Male proboscis monkeys have huge noses that hang over their mouths and make their calls louder. They live along rivers on the island of Borneo and are great swimmers, with partly webbed feet.'}});
+V('Presbytis rubicunda',{food:'🍃 Young leaves|🌰 Seeds|🍈 Unripe fruit|🌸 Flowers',pred:[],
+ babyNote:'Babies are born orange-cream and turn red as they grow.',
+ t:'Small groups of about 2–14, with one male and a few females.',
+ cfact:{brunei:'Maroon langurs have red-orange fur and a bluish face. They sometimes eat soil from termite mounds, which gives them minerals like calcium and magnesium.'}});
+V('Presbytis femoralis',{size:'about 13–18 lb',food:'🍃 Leaves|🌸 Flowers|🍈 Fruit|🌰 Seeds',pred:['Changeable hawk-eagle'],
+ babyNote:'Babies are born white with a black stripe down the back and across the shoulders, like a cross.',
+ t:'Groups of up to about 13, usually one male with several females.',
+ cfact:{singapore:'Fewer than 100 of these langurs live in Singapore, in the forest around the city\'s reservoirs. Rope bridges across roads help them reach more forest, and they\'re named after Stamford Raffles.'},
+ fact2:'Raffles\' banded langurs live only in southern Peninsular Malaysia and Singapore, and just a few hundred are left. They\'re named after Stamford Raffles, who founded modern Singapore.'});
+V('Macaca nigra',{size:'about 12–22 lb',food:'🍈 Fruit|🟤 Figs|🍃 Leaves|🦗 Insects',pred:'none',
+ babyNote:'Babies cling to mom\'s belly.',
+ t:'Troops of about 5–100, with several males and more females.',
+ cfact:{indonesia:'Crested macaques live on the island of Sulawesi and wear a spiky crest of hair on top of their heads. One famously grabbed a photographer\'s camera and took selfies.'}});
+V('Macaca fascicularis',{food:'🍈 Fruit|🌸 Flowers|🍃 Leaves|🌲 Bark|🦗 Insects|🦀 Crabs',pred:['Tiger','Crocodile','Eagle','Snake'],
+ range:RANGES['Macaca fascicularis'].filter(x=>x!=='bangladesh'),babyNote:null,
+ t:'Troops of about 20–100, with several males and more females. Females stay in the troop where they were born.',
+ cfact:{philippines:'Long-tailed macaques are also called crab-eating macaques because they eat crabs, and some even use stones to crack open shellfish! Their tails can be longer than their bodies.',
+        easttimor:'Long-tailed macaques are Timor\'s only monkey. They\'re also called crab-eating macaques, and they\'re strong swimmers.'}});
+
+// ---------- Apes ----------
+V('Pan troglodytes',{size:'about 70–130 lb',food:'🍈 Fruit|🍃 Leaves|🌸 Flowers|🌰 Seeds|🌰 Nuts|🌲 Bark|🐜 Termites',pred:['Leopard','Large snake'],
+ baby:{rumpTuft:'#f4f2ec'},
+ t:'Communities of about 15–120 that split into small parties to search for food and then meet up again. Males stay in the community they were born in; young females move away to join a new one.'});
+V('Pan paniscus',{fact:'Bonobos live only in DR Congo, south of the great Congo River. Females form strong friendships and often lead the group, and a mother stays close to her grown-up sons.',size:'about 57–90 lb',food:'🍈 Fruit|🍃 Leaves|🍄 Mushrooms|🦗 Insects|🌸 Flowers',pred:['Leopard','Crocodile'],babyNote:null,
+ t:'Communities that split into smaller parties during the day. Females form strong friendships and often lead the group, and a mother stays close to her grown-up sons.'});
+V('Gorilla gorilla',{size:'about 150–400 lb',food:'🍈 Fruit|🌿 Shoots|🍃 Leaves|🌱 Roots|🌸 Flowers|🌰 Nuts|🌲 Bark|🌿 Herbs|🦗 Insects',pred:['Leopard'],
+ t:'Family groups of about 5–30, led by one silverback male with several females and their young. The silverback leads the group and protects everyone.',
+ fact:'Gorillas are the biggest primates on Earth. A silverback beats his chest with cupped hands to make a loud drumming sound that carries through the forest.'});
+V('Gorilla beringei',{size:'about 215–360 lb',food:'🍃 Leaves|🌿 Stems|🎋 Bamboo|🌱 Roots|🌲 Bark|🐜 Ants',pred:['Leopard'],
+ babyNote:'Babies nurse until they are about 3 years old.',
+ t:'Groups average about 10 and can have more than 40, led by one to four silverbacks.'});
+V('Hylobates lar',{food:'🟤 Figs|🍈 Fruit|🍒 Berries|🍃 Leaves|🌸 Flowers|🌿 Shoots|🦗 Insects|🥚 Bird eggs',
+ pred:['Tiger','Leopard@laos,malaysia,myanmar,thailand','Clouded leopard@laos,malaysia,myanmar,thailand','Sunda clouded leopard@indonesia','Reticulated python','Eagle','Hawk'],
+ m:[A('Dad'),A('Mom',{fur:'#2a2420',head:'#2a2420',belly:'#332c28'}),Y('Young'),Bb('Baby')]});
+V('Symphalangus syndactylus',{food:'🍈 Fruit|🟤 Figs|🍃 Leaves|🌸 Flowers|🦗 Insects|🕷️ Spiders|🥚 Bird eggs',pred:'none',
+ babyNote:'Dads often start carrying the baby once it is weaned, at about 2 years old.',
+ t:'A mom and dad pair up for years and sing booming duets together. Siamang dads help a lot: they often carry the baby once it is weaned.',
+ fact:'The siamang is the biggest gibbon. It blows up a throat sac as big as its head to make booming calls that can be heard up to 2 miles away.'});
+V('Hylobates muelleri',{food:'🟤 Figs|🍈 Fruit|🍃 Young leaves|🌸 Flowers|🦗 Insects',pred:['Sunda clouded leopard','King cobra','White-bellied sea eagle','Mountain serpent-eagle'],
+ fact:'Gibbons have no tail and very long arms. Müller\'s gibbons live only on the island of Borneo and sing duets every morning from the treetops.'});
+V('Hoolock hoolock',{food:'🟤 Figs|🍈 Jackfruit|🍈 Fruit|🍃 Leaves|🌸 Flowers|🌿 Shoots|🐜 Ants|🦗 Insects|🥚 Bird eggs',pred:['Leopard','Python','Bird of prey'],
+ babyNote:'Babies are born pale. Boys turn black by about 6 months; girls stay buff-colored.',
+ dim:'Males are black with white eyebrows; females are buff-colored.',
+ fact:'Hoolock gibbons are the only apes in India and Bangladesh. Males are black with bright white eyebrows, while females are buff-colored.'});
+V('Nomascus leucogenys',{size:'about 15–20 lb',food:'🍈 Ripe fruit|🍃 Leaves|🌿 Leaf buds|🌸 Flowers|🦗 Insects',pred:'none'});
+V('Hylobates pileatus',{food:'🍈 Fruit|🟤 Figs|🍃 Young leaves|🦗 Insects|🥚 Eggs',pred:[],
+ babyNote:'Babies are born buff-colored. Black patches on the head and chest appear at about 10 months.',
+ baby:{fur:'#d8c8a8',head:'#d8c8a8',belly:'#e2d4b8',hand:'#e6e2da',feet:'#e6e2da',ring:null},
+ m:[A('Dad'),A('Mom',{fur:'#c4c0b8',head:'#c4c0b8',belly:'#1e1c1c',hand:'#e6e2da',feet:'#e6e2da',ring:'#f4f0e6',cap:'#1e1c1c'}),Y('Young',{fur:'#c4c0b8',head:'#c4c0b8',belly:'#1e1c1c',hand:'#e6e2da',feet:'#e6e2da',ring:'#f4f0e6',cap:'#1e1c1c'}),Bb('Baby')],
+ dim:'Males are black with a white ring around the face and white hands and feet; females are silvery gray with a black cap and chest.',
+ fact:'Named for the black cap on its head (pileated means capped). Males are black with white hands and feet, while females are silvery gray with a black cap and chest.'});
+V('Nomascus hainanus',{food:'🟤 Figs|🍈 Lychees|🍒 Berries|🌸 Blossoms|🌰 Seeds|🎋 Bamboo shoots|🍃 Young leaves|🦗 Insects',pred:['Eagle','Hawk'],
+ babyNote:'Babies are born creamy buff. Males turn black at about 5 years old, while females stay a creamy color.',
+ baby:{fur:'#e2d2b0',head:'#e2d2b0',belly:'#ecdcc0'},
+ m:[A('Dad'),A('Mom',Object.assign({},{fur:'#dcc69a',head:'#dcc69a',belly:'#e6d4b0',hand:'#c8b088',feet:'#c8b088',face:'#2c2828',cheeks:null,topknot:null,brow:null,cap:'#1e1c1c'})),Y('Young',{fur:'#e2d2b0',head:'#e2d2b0',belly:'#ecdcc0'}),Bb('Baby')],
+ dim:'Males are black; females are a creamy buff color with a black cap.'});
+V('Pongo pygmaeus',{size:'about 88–200 lb',food:'🍈 Fruit|🟤 Figs|🍈 Durians|🍃 Leaves|🌿 Shoots|🌲 Bark|🍯 Honey|🦗 Insects|🐜 Termites|🥚 Bird eggs',pred:['Sunda clouded leopard','Python'],
+ range:['indonesia','malaysia','brunei'],
+ babyNote:'A baby rides on mom for 2–3 years, nurses for 6–7 years and stays with her until about 8–11 years old, one of the longest childhoods of any animal.',
+ t:'Adults mostly travel and eat alone. A mom raises one baby at a time and keeps it close for about 8 years or more. Big males roam on their own and announce themselves with booming long calls.'});
+V('Pongo abelii',{food:'🍈 Fruit|🍃 Leaves|🌰 Seeds|🌸 Flowers|🦗 Insects|🌲 Bark',pred:['Tiger','Sunda clouded leopard'],
+ babyNote:'A baby depends on its mom until it is about 8 or 9 years old, one of the longest childhoods of any animal.',
+ t:'Adults mostly travel alone, but Sumatran orangutans often meet up in trees full of fruit. A mom raises one baby at a time for about 8 or 9 years.',
+ fact:'Sumatran orangutans are expert tool users: they poke sticks into tree holes to fish out insects. Every evening they weave branches into a fresh leafy nest to sleep in.'});
+// ---------- Madagascar ----------
+V('Lemur catta',{food:'🍈 Tamarind pods|🍃 Leaves|🌸 Flowers|🍈 Fruit|🟤 Figs|🌾 Grasses|🦗 Insects|🦎 Chameleons',
+ pred:['Fossa','Madagascar harrier-hawk','Madagascar buzzard','Madagascar ground boa'],
+ t:'Troops of about 3–30 led by the females. Males have "stink fights," wiping scent on their tails and waving them at each other.'});
+V('Propithecus verreauxi',{food:'🍃 Young leaves|🍃 Mature leaves|🍈 Fruit|🌰 Seeds|🌸 Flowers',pred:['Fossa','Madagascar harrier-hawk','Madagascar buzzard','Madagascar ground boa'],
+ t:'Small groups of about 2–14, usually with females in charge.'});
+V('Indri indri',{size:'up to about 21 lb',food:'🍃 Leaves|🍈 Fruit|🌰 Seeds|🌸 Flowers|🌲 Bark',pred:[],
+ babyNote:'A baby rides on mom\'s belly for its first 2–3 months, then moves to her back at about 5 months.',
+ t:'Families of about 2–6: a mom and dad and their young. Females are in charge, and the whole family sings to tell neighbors this forest is theirs.',
+ fact:'The indri is the biggest living lemur and has almost no tail. Families sing loud, eerie songs together that echo for miles through the rainforest.'});
+V('Varecia rubra',{size:'about 7–8 lb',food:'🍈 Fruit|🍃 Leaves|🌸 Flowers|🌺 Flower nectar|🌰 Seeds',pred:['Fossa','Bird of prey','Boa'],
+ t:'Groups led by females that split into smaller parties to feed. Dads help guard the babies.',
+ fact:'Red ruffed lemurs live only on and near the Masoala Peninsula in northeast Madagascar. Fruit makes up most of what they eat.'});
+V('Microcebus murinus',{food:'🐞 Beetles|🦗 Insects|🍈 Fruit|🌸 Flowers|🍯 Tree gum|🌺 Flower nectar',pred:['Fossa','Owl','Snake'],
+ babyNote:'Babies, usually twins, stay in a tree-hole nest for about 2 weeks and start exploring at about 3 weeks.'});
+V('Daubentonia madagascariensis',{food:'🐛 Wood-boring grubs|🍈 Fruit|🌰 Nuts|🌺 Flower nectar|🍄 Mushrooms|🥥 Coconuts',pred:['Fossa','Owl','Snake'],
+ t:'Adults mostly forage alone at night. A young aye-aye stays close to its mom until it is about 9 months old.'});
+V('Varecia variegata',{size:'about 6–9 lb',food:'🍈 Fruit|🍃 Leaves|🌺 Flower nectar|🌰 Seeds|🍄 Mushrooms',pred:['Fossa'],
+ t:'Groups of about 2–5, sometimes up to 16. Females are in charge.',
+ fact:'Fruit makes up about 92% of a ruffed lemur\'s diet, more than for any other lemur.'});
+V('Eulemur fulvus',{food:'🍈 Fruit|🍃 Leaves|🌲 Bark|🍯 Tree gum|🦗 Insects|🥚 Bird eggs|🦎 Chameleons|🐸 Frogs',pred:['Fossa','Hawk','Boa'],
+ t:'Troops of about 5–13 with several males and females, who share leadership.',
+ fact:'Unlike most lemurs, brown lemurs can be awake both day and night, napping whenever it suits them. Troops have about 5 to 13 lemurs.'});
+V('Cheirogaleus medius',{st:'VU',food:'🌺 Flower nectar|🍈 Fruit|🦗 Insects',pred:['Fossa','Ring-tailed mongoose'],
+ t:'A mom and dad pair up and both care for the babies. When the dry season comes, each one hibernates on its own.',
+ fact:'Fat-tailed dwarf lemurs store fat in their tails, then hibernate in tree holes for six to eight months every year. They are the only primates that must hibernate.'});
+V('Eulemur coronatus',{size:'about 2–2.5 lb',food:'🍈 Fruit|🍃 Young leaves|🌸 Flowers|🦗 Insects',pred:[],
+ m:[A('Mom'),A('Male',{fur:'#8a5232',head:'#8a5232',belly:'#c8a888',tail:'#7a4a2e',tailTip:'#3a2a20',foreTri:'#1d1a18'}),A('Mom'),Y('Young'),Bb('Baby')],
+ dim:'Males are reddish-brown with a black triangle on the forehead; females are gray with an orange crown.',
+ t:'Small groups of about 5–6, sometimes up to 15, usually led by females.',
+ fact:'Crowned lemurs live in northern Madagascar and have been seen climbing across razor-sharp limestone pinnacles called tsingy. Females are gray with an orange crown.'});
+V('Hapalemur aureus',{food:'🎋 Bamboo shoots|🎋 Bamboo leaf bases|🌾 Grasses|🍈 Fruit|🍃 Leaves',pred:[],
+ fact:'Golden bamboo lemurs eat young bamboo shoots that contain cyanide, a strong poison. Each day they eat about 12 times the amount that would kill an animal their size, and scientists still aren\'t sure how they survive it.'});
+V('Lepilemur ruficaudatus',{food:'🍃 Leaves|🍈 Fruit',pred:['Fossa','Madagascar tree boa','Madagascar harrier-hawk','Madagascar owl'],
+ t:'They live in pairs that share a small home range, though they usually search for food on their own at night. Dads don\'t help raise the babies.'});
+
+// ---------- prosimians & tarsiers ----------
+V('Galago senegalensis',{size:'about 4–10 oz',food:'🦗 Insects|🍈 Fruit|🍯 Tree gum',pred:['Chimpanzee','Caracal','Owl','Bird of prey','Snake'],
+ range:['senegal','benin','burkinafaso','cameroon','mali','niger','nigeria','guineabissau','guinea','ghana','sierraleone','togo','chad','ivorycoast','eritrea','congo','sudan','ethiopia','somalia','kenya','rwanda','tanzania','uganda'],
+ babyNote:'Usually one baby, sometimes twins. Mom carries her baby in her mouth and parks it on a branch while she hunts.',
+ m:[A('Mom'),Bb('Baby'),A('Mom'),Bb('Baby')],
+ t:'They hunt alone at night, but often rest in small groups of about 2–6 during the day.',
+ fact:'Galagos are also called bushbabies, because their calls can sound like a crying baby. They fold their big ears down to protect them as they leap through thorny trees.'});
+V('Otolemur crassicaudatus',{size:'about 2–4.5 lb',food:'🍯 Tree gum|🍈 Fruit|🦗 Insects|🌰 Seeds',pred:['Caracal'],
+ babyNote:'Twins or triplets are typical. Babies are born in a leafy nest, and mom carries them in her mouth.',
+ t:'Adults search for food alone at night, but sleep in groups of about 2–6.',
+ fact:'The biggest of the bushbabies is about the size of a house cat, with a big bushy tail. It mostly walks and runs along branches on all fours, and tree gum is its main food.'});
+V('Perodicticus potto',{size:'about 1.3–3.5 lb',food:'🍯 Tree gum|🍈 Fruit|🦗 Insects|🐜 Ants|🐛 Caterpillars|🐞 Beetles|🐌 Snails|🍄 Mushrooms|🥚 Eggs',pred:['Leopard','Chimpanzee','African palm civet'],
+ fact:'A potto has long spines on the bones of its neck that form a shield under the skin. When a predator comes near, it tucks its head and shows the shield, and it may charge to knock the attacker off the branch.'});
+V('Perodicticus edwardsi',{size:'about 2 lb',food:'🟤 Figs|🍈 Fruit|🍯 Tree gum|🐌 Snails|🦗 Insects',pred:['Leopard','African golden cat','African palm civet','Black-legged mongoose'],
+ range:['nigeria','cameroon','eqguinea','gabon','congo','drc','angola'],t:'Adults forage alone at night, though the home ranges of males and females overlap.'});
+V('Nycticebus bengalensis',{food:'🍈 Fruit|🦗 Insects|🍯 Tree gum|🐌 Snails|🕷️ Spiders|🥚 Bird eggs|🌺 Flower nectar|🦎 Lizards',pred:['Python','Hawk-eagle'],
+ t:'Adults forage alone at night. Males and females come together when it\'s time to mate.',
+ fact:'Slow lorises and their close cousins, pygmy lorises, are the only venomous primates. A slow loris licks a gland on the inside of its elbow, and that oil mixed with spit makes a venom it can deliver with a bite.'});
+V('Nycticebus coucang',{food:'🍯 Tree sap and gum|🌺 Flower nectar|🍈 Fruit|🕷️ Spiders|🦗 Insects|🥚 Bird eggs|🦎 Geckos|🐌 Snails',pred:['Reticulated python','Hawk-eagle'],
+ babyNote:'Moms carry their baby on their belly or park it on a branch while they feed. Dads don\'t help raise it.',
+ t:'Adults forage alone at night, but they live in loose neighborhoods where their home ranges overlap.'});
+V('Carlito syrichta',{food:'🦗 Insects|🐸 Frogs|🦎 Lizards',pred:[],
+ babyNote:'A baby is born furry with its eyes open, and can climb at about 2 days old. Mom carries it in her mouth.',
+ t:'Philippine tarsiers live in male-female pairs, sometimes in small groups of about 4.',
+ fact:'Each of a tarsier\'s eyes is heavier than its brain! Its eyes can\'t move in their sockets, so it turns its head almost all the way around, like an owl, to look behind itself.'});
+V('Tarsius spectrumgurskyae',{food:'🦋 Moths|🦗 Crickets|🦗 Grasshoppers|🦎 Lizards|🐸 Frogs',pred:['Civet','Bird of prey','Snake'],
+ babyNote:'Mom carries her baby in her mouth for about 3 weeks and parks it on a branch while she hunts. Young group members and males sometimes help.',
+ t:'Family groups of up to about 11 that share a sleeping tree and sing duets at dawn.',
+ fact:'Tarsiers are the only primates that eat no plants at all, just insects and other small animals. Spectral tarsier families sing loud duets at dawn as they gather at their sleeping tree.'});
+
+// ---------- Pakistan: the Kashmir gray langur (Nepal gray langurs may not reach Pakistan) ----------
+(()=>{ const old=SPECIES['Semnopithecus schistaceus'], sp='Semnopithecus ajax';
+  const look=Object.assign({},old.look,{fur:'#b4b0a6',legC:'#7a766e',armC:'#7a766e',belly:'#ece6d0',head:'#ece8de',tailTip:'#f4f2ec'});
+  const o={m:'Kashmir gray langur',sci:sp,st:'EN',size:'about 39 lb on average',look,baby:{},babyNote:'For their first five months, babies get care from many members of the troop, not just mom.',
+    fact:'Kashmir gray langurs live in mountain forests of the western Himalayas, as high as about 13,000 feet. When winter snow covers their food, they eat tree bark. The tip of the tail looks like it was dipped in white paint.'};
+  Object.assign(C.pakistan,o); C.pakistan.fact=o.fact+' In Pakistan they live in places like Machiara National Park.';
+  const S={home:'pakistan'}; SPKEYS.forEach(k=>S[k]=C.pakistan[k]); SPECIES[sp]=S; old.home='nepal';
+  FACT_ANY[sp]=o.fact; RANGES[sp]=['pakistan','india'];
+  FAMILY[sp]=Object.assign({},FAMILY['Semnopithecus schistaceus'],{dim:'same',dimTxt:null,t:'Troops of about 3–27, with one or more males and several females. Females stay in the troop where they were born, and males leave when they grow up.'});
+  if(CALLOF['Semnopithecus schistaceus']) CALLOF[sp]=CALLOF['Semnopithecus schistaceus'];
+  PIN[sp]='https://neprimateconservancy.org/kashmir-gray-langur/';
+})();
+// baby coats that the family text describes
+V('Papio kindae',{baby:{fur:'#f0ece4',head:'#f0ece4',belly:'#f6f2ea',hand:'#e2d4c4',feet:'#e2d4c4',face:'#e7b9a0',snoutC:'#e7b9a0'}});
+V('Colobus satanas',{baby:{fur:'#6a4a32',head:'#6a4a32',belly:'#7a5a40',hand:'#6a4a32',tail:'#6a4a32',shaggy:'#7a5a40'}});
+V('Saguinus geoffroyi',{baby:{fur:'#1d1a18',belly:'#2a2420',hand:'#2a2420',cap:null,tail:'#1d1a18'}});
+V('Ateles paniscus',{baby:{face:'#3a2a24'}});
+V('Pygathrix nemaeus',{baby:{face:'#3a3230'}});
+V('Cercopithecus neglectus',{baby:{fur:'#c8a050',belly:'#d8b870',hand:'#b89040',face:'#e7b9a0',brow:null,goatee:null,muzzle:null,tail:'#c8a050'}});
+V('Cercopithecus lomamiensis',{baby:{fur:'#e0c890',belly:'#ecd8a8',cheeks:'#ecd8a8',tail:'#c8b070'}});
+V('Allochrocebus lhoesti',{baby:{fur:'#5a524c',belly:'#6a625c',back:'#9a6040'}});
+// young (juveniles) wear adult colors where the baby coat changes within the first year
+['Colobus satanas','Colobus polykomos','Colobus guereza','Colobus angolensis','Papio kindae','Papio anubis','Papio ursinus','Chlorocebus aethiops','Trachypithecus laotum','Trachypithecus obscurus','Pygathrix nemaeus','Pygathrix nigripes','Nasalis larvatus','Alouatta palliata','Theropithecus gelada','Cercopithecus neglectus','Cercopithecus lomamiensis','Allochrocebus lhoesti'].forEach(sp=>{ const F=FAMILY[sp]; if(F&&F.m) F.m=F.m.map(x=>x.k==='young'&&!x.o?Y(x.r,{}):x); });
+V('Semnopithecus ajax',{food:'🍃 Mature leaves|🍈 Fruit|🌸 Flowers|🌰 Seeds|🌲 Bark|🦗 Insects',pred:['Leopard','Dhole']});
+// ---------- predator drawings for names the sources use (generic where the source is generic) ----------
+(()=>{ const cp=(n,src,o)=>{ if(!PLOOK[n]&&PLOOK[src]) PLOOK[n]=Object.assign({},PLOOK[src],o||{}); if(!PVOICE[n]&&PVOICE[src]) PVOICE[n]=PVOICE[src]; if(VGAIN[n]==null&&VGAIN[src]!=null) VGAIN[n]=VGAIN[src]; };
+  const nw=(n,look,voiceFrom,emo)=>{ if(!PLOOK[n]) PLOOK[n]=look; if(!PVOICE[n]&&PVOICE[voiceFrom]) PVOICE[n]=PVOICE[voiceFrom]; if(VGAIN[n]==null&&VGAIN[voiceFrom]!=null) VGAIN[n]=VGAIN[voiceFrom]; if(emo) PEMO[n]=emo; };
+  cp('Jackal','Golden jackal'); cp('Collared forest falcon','Forest falcon'); cp('Gaboon viper','Boa constrictor',{body:'#8a7a6a',spots:'#4a3a5a',long:false}); cp('Crocodile','Saltwater crocodile'); cp('Large snake','African rock python'); cp('Python','Reticulated python');
+  cp('Hawk-eagle','Changeable hawk-eagle'); cp('Mountain serpent-eagle','Crested serpent eagle'); cp('Big cat','Leopard'); cp('Civet','African palm civet');
+  cp('Boa','Madagascar tree boa'); cp('Madagascar ground boa','Madagascar tree boa',{long:true,body:'#7a6a50',spots:'#3a2c20',big:true});
+  nw('Bird of prey',{kind:'bird',body:'#5a4430',head:'#6a5038',wing:'#3a2a1e',belly:'#e8dcc8',bars:'#7a5a3a'},'Changeable hawk-eagle','🦅');
+  nw('Eagle',{kind:'bird',body:'#4a3628',head:'#5a4432',wing:'#2e2218',belly:'#d8c4a4',bars:'#6a4a30',big:true},'Martial eagle','🦅');
+  nw('Hawk',{kind:'bird',body:'#6a5a4a',head:'#6a5a4a',wing:'#4a3e34',belly:'#ece2d2',bars:'#8a6a4a'},'Madagascar harrier-hawk','🦅');
+  nw('Goshawk',{kind:'bird',body:'#5a6068',head:'#3a3e44',wing:'#454a52',belly:'#e8e8e4',bars:'#6a6e74'},'Madagascar harrier-hawk','🦅');
+  nw('Madagascar buzzard',{kind:'bird',body:'#6a4a30',head:'#7a5a3e',wing:'#4a3422',belly:'#e8d8bc',bars:'#8a6040'},'Madagascar harrier-hawk','🦅');
+  nw('Indian black eagle',{kind:'bird',body:'#1d1a18',head:'#24201d',wing:'#141210',belly:'#2a2420',big:true},"Verreaux's eagle",'🦅');
+  nw('White-bellied sea eagle',{kind:'bird',body:'#8a8e94',head:'#f2f2ee',wing:'#5a5e64',belly:'#f4f4f0',big:true},'Martial eagle','🦅');
+  nw('Owl',{kind:'bird',body:'#7a6450',head:'#7a6450',wing:'#54442f',belly:'#d8c8ac',owl:true},'Great horned owl','🦉');
+  nw('Madagascar owl',{kind:'bird',body:'#8a6a48',head:'#8a6a48',wing:'#5c4632',belly:'#e0c8a0',owl:true},'Great horned owl','🦉');
+  nw('Snake',{kind:'snake',body:'#5a6a3a',spots:'#2a2a1a'},'Boa constrictor','🐍');
+  nw('King cobra',{kind:'snake',long:true,body:'#5a5a3a',spots:'#d8d0a0'},'Boa constrictor','🐍');
+  nw('Wolf',{kind:'quad',fur:'#8a847a',head:'#9a948a',belly:'#d8d4cc',fox:true},'Golden jackal','🐺');
+  nw('Wild dog',{kind:'quad',fur:'#6a5a3a',head:'#3e3424',belly:'#c8b890',fox:true},'Golden jackal','🐕');
+  nw('Serval',{kind:'quad',cat:'leopard',fur:'#e0b45a',spots:'#1d140c',rosette:'#e0b45a',belly:'#f6ead0'},'African golden cat','🐆');
+  nw('Cheetah',{kind:'quad',cat:'leopard',fur:'#e6c070',spots:'#1d140c',rosette:'#1d140c',belly:'#f8f0dc'},'African golden cat','🐆');
+  nw('Caracal',{kind:'quad',cat:'puma',fur:'#c08a58',belly:'#efdcc4'},'African golden cat','🐈');
+  nw('Wild cat',{kind:'quad',cat:'margay',fur:'#b89868',spots:'#4a3a2a',belly:'#efe2cc',small:true},'Margay','🐈');
+  nw('Ring-tailed mongoose',{kind:'quad',fur:'#8a3a1a',head:'#8a3a1a',belly:'#9a4a2a',long:true,small:true},'Tayra','🐾');
+  nw('Black-legged mongoose',{kind:'quad',fur:'#d8d0c0',head:'#e0d8c8',belly:'#e8e2d6',long:true,small:true},'Tayra','🐾');
+  ['Jackal','Collared forest falcon','Gaboon viper','Crocodile','Large snake','Python','Hawk-eagle','Mountain serpent-eagle','Big cat','Civet','Boa','Madagascar ground boa'].forEach(n=>{ if(!PEMO[n]) PEMO[n]=n==='Jackal'?'🐺':n==='Crocodile'?'🐊':/snake|python|boa|viper/i.test(n)?'🐍':/eagle|falcon/i.test(n)?'🦅':n==='Big cat'?'🐆':'🐾'; });
+})();
+// rough adult weights (kg), so the "Biggest predator" row really shows the biggest one
+const PW={'Crocodile':400,'Nile crocodile':400,'Saltwater crocodile':450,'Tiger':200,'Lion':190,'Jaguar':90,'Green anaconda':70,'Leopard':60,'Big cat':60,'Puma':60,'Spotted hyena':60,'Reticulated python':60,'Snow leopard':45,
+ 'Chimpanzee':50,'Cheetah':50,'Python':50,'African rock python':50,'Large snake':50,'Wolf':40,'Indian rock python':40,'Wild dog':25,'Clouded leopard':20,'Sunda clouded leopard':20,'Dhole':15,'Boa constrictor':15,
+ 'Caracal':13,'Asiatic golden cat':12,'Serval':12,'African golden cat':11,'Ocelot':11,'Golden jackal':10,'Madagascar ground boa':6,'Jackal':9,'Fossa':9,'Boa':8,'Harpy eagle':7,'Raccoon dog':6,'King cobra':6,
+ 'Tayra':5,'Wild cat':5,'Martial eagle':5,'Golden eagle':5,'Civet':4,'African crowned eagle':4,"Verreaux's eagle":4,'Eagle':4,'African palm civet':3,'Black-legged mongoose':3,'Mountain hawk-eagle':3,
+ 'White-bellied sea eagle':3,'Crested eagle':3,'Madagascar tree boa':3,'Snake':2,'Bird of prey':2,'Hawk-eagle':1.8,'Changeable hawk-eagle':1.8,'Mountain serpent-eagle':1.5,'Indian black eagle':1.4,'Owl':1,
+ 'Goshawk':1,'Collared forest falcon':.6,'Gaboon viper':8,'Black hawk-eagle':1,'Ring-tailed mongoose':.8,'Hawk':.8,'Madagascar buzzard':.8,'Madagascar harrier-hawk':.6,'Madagascar owl':.4};
+// habitat-loss threats named by the sources (New England Primate Conservancy profiles; golden monkey: Oryx/Cambridge, 2022).
+// A species can have more than one; a miner only appears where mining is documented (and only in the countries it applies to).
+const VTHREAT={}; ((L)=>L.forEach(([sp,k,prop,e,t,only])=>{ (VTHREAT[sp]=VTHREAT[sp]||[]).push({k,prop,e,t,only:only||null,word:{chainsaw:'Vrrrrm!',handsaw:'Rrsh-rrsh!',shovel:'Scrape!',jackhammer:'Rat-a-tat-tat!',steamroller:'Rumble!',miner:'Clink! Clank!'}[k]}); }))([
+ ['Alouatta pigra','steamroller',null,'🚧','Forest cleared for houses, towns and farms, and cut for timber'],
+ ['Saguinus geoffroyi','handsaw','tree','🪚','Forest cut for building and timber'],
+ ['Leontopithecus rosalia','chainsaw','tree','🪚','Forest cut for timber and charcoal, and cleared for cattle ranches, farms and towns'],
+ ['Saguinus oedipus','steamroller',null,'🚧','Forest turned into farmland and housing'],
+ ['Alouatta seniculus','chainsaw','tree','🪚','Forest cleared for farms and ranches, and changed by dams'],
+ ['Aotus azarae','steamroller',null,'🚧','Forest cleared for houses, soy farms and cattle ranches'],
+ ['Aotus azarae','miner','mine','⛏️','Mining and quarrying in their forests'],
+ ['Alouatta caraya','chainsaw','tree','🪚','Trees cut for wood and fuel, and forest cleared for soy farms and cattle ranches'],
+ ['Cercopithecus erythrogaster','handsaw','tree','🪚','Forest cleared for farms and pipelines, and trees cut for crafts'],
+ ['Cercopithecus kandti','handsaw','bamboo','🪚','Bamboo and firewood cut from their forest'],
+ ['Allochrocebus preussi','steamroller',null,'🚧','Logging, farms and new roads through their forests'],
+ ['Trachypithecus phayrei','chainsaw','tree','🪚','Forest cleared for rubber and timber plantations and tea gardens'],
+ ['Rhinopithecus strykeri','steamroller',null,'🚧','Logging, and roads built to reach the logging sites'],
+ ['Pygathrix nemaeus','jackhammer','rock','🏗️','Forest cleared for logging, farms and dams'],
+ ['Pygathrix nemaeus','miner','mine','⛏️','Forest cleared for mines'],
+ ['Presbytis rubicunda','chainsaw','tree','🪚','Forest cleared for palm oil plantations'],
+ ['Hylobates pileatus','chainsaw','tree','🪚','Forest cleared for farms, logging and dams'],
+ ['Macaca nigra','chainsaw','tree','🪚','Forest cut down, leaving small, broken-up patches'],
+ ['Symphalangus syndactylus','chainsaw','tree','🪚','Logging, and forest cleared for palm oil'],
+ ['Symphalangus syndactylus','miner','mine','⛏️','Mining and quarrying in their forests'],
+ ['Nomascus leucogenys','handsaw','tree','🪚','Trees cut for timber and firewood, and forest cleared for farms'],
+ ['Indri indri','miner','mine-sapphire','⛏️','Forest cleared for farms and dug up by sapphire miners'],
+ ['Eulemur coronatus','miner','mine-gold','⛏️','Forest burned for farms, and dug up by sapphire and gold miners'],
+ ['Hapalemur aureus','handsaw','bamboo','🪚','Bamboo cut for building, and forest cleared for farms'],
+ ['Carlito syrichta','chainsaw','tree','🪚','Very little of their original forest is left'],
+ // mining, for species that also have natural predators
+ ['Pan troglodytes','miner','mine','⛏️','Forest cleared to mine for minerals',['senegal','mali','guineabissau','guinea','sierraleone','liberia','ivorycoast','ghana']],
+ ['Pan paniscus','miner','mine','⛏️','Forest cut down for roads and mining'],
+ ['Gorilla gorilla','miner','mine','⛏️','Forest cleared to mine coltan, a mineral used in cell phones'],
+ ['Gorilla beringei','miner','mine','⛏️','Illegal mining camps for tin, gold, diamonds and coltan',['drc']],
+ ['Colobus guereza','miner','mine-gold','⛏️','Forest cleared for gold mining'],
+ ['Colobus polykomos','miner','mine','⛏️','Large-scale mining in their forests'],
+ ['Colobus satanas','miner','mine','⛏️','Mining and quarrying in their forests'],
+ ['Piliocolobus badius','miner','mine','⛏️','Forest cleared for mining'],
+ ['Cercocebus atys','miner','mine','⛏️','Forest cleared for mining'],
+ ['Cercopithecus campbelli','miner','mine','⛏️','Forest cleared for mining'],
+ ['Allochrocebus lhoesti','miner','mine','⛏️','Forest cleared for mining, which also opens remote forest to poachers'],
+ ['Lemur catta','miner','mine-sapphire','⛏️','Forest cleared for sapphire mining'],
+ ['Varecia variegata','miner','mine','⛏️','Forest cleared for mining'],
+ ['Hoolock hoolock','miner','mine-coal','⛏️','Coal mining in their forests'],
+ ['Pongo abelii','miner','mine','⛏️','Forest cleared for mining']]);
+function pickPreds(c,id){ const L=VPRED[c.sci]; if(L===undefined) return pickPred2(c,id);
+  const coll=!!(SPECIES[c.sci]&&SPECIES[c.sci].pred2==='Victorian animal collector');   // the silly collector only ever comes for apes
+  let list=[]; if(Array.isArray(L)) list=L.map(s=>s.split('@')).filter(([n,cs])=>(!cs||cs.split(',').includes(id))&&(!PRED_IN[n]||PRED_IN[n].includes(id))&&!(PRED_OUT[n]||[]).includes(id)).map(x=>x[0]);
+  list=[...new Set(list)].sort((a,b)=>(PW[b]||1)-(PW[a]||1));
+  c.pred=list[0]||null; c.predE=c.pred?(PEMO[c.pred]||'🐾'):'';
+  const rest=list.slice(1); c.pred2=null; c.pred2E='';
+  if(coll&&Math.random()<.5) c.pred2='Victorian animal collector';
+  else if(rest.length) c.pred2=rest[Math.floor(Math.random()*rest.length)];
+  if(c.pred2) c.pred2E=PEMO[c.pred2]||'🐾';
+  const TV=(VTHREAT[c.sci]||[]).filter(v=>!v.only||v.only.includes(id)), MV=TV.filter(v=>v.k==='miner'), pick=a=>a[Math.floor(Math.random()*a.length)];
+  c.threat=null;
+  if(!c.pred){ if(TV.length) c.threat=pick(TV); }
+  else if(MV.length&&(!c.pred2||Math.random()<.45)){ c.threat=pick(MV); c.pred2=null; c.pred2E=''; }   // where mining is documented, the miner sometimes takes the second turn
+  c.predNone=L==='none'?'None known in the wild — people are the biggest threat':'Not well documented by scientists'; }
+function applyVFood(c){ const L=VFOOD[c.sci]; if(!L||!L.length) return;
+  const f=L[Math.floor(Math.random()*Math.min(3,L.length))]; c.food=fruitTok(f[0],f[1]); c.foodTxt=f[1];
+  let pool=L.filter(x=>x[1]!==f[1]); if(pool.length<2) pool=L.slice();
+  if(pool.length<2) return; const a=Math.floor(Math.random()*pool.length); let b=Math.floor(Math.random()*(pool.length-1)); if(b>=a) b++;
+  const A=pool[a], B=pool[b]; c.alt=[fruitTok(A[0],A[1]),fruitTok(B[0],B[1])]; c.altTxt=A[1]+' & '+B[1].charAt(0).toLowerCase()+B[1].slice(1); }
 
 buildPalette();
 /* tapping a country zooms the map in and lists just the monkeys that live there */
